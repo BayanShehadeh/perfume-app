@@ -1,0 +1,34 @@
+{
+  "common": {
+    "appName": "Tarkeeb",
+    "tagline": "Formulas, stock & pricing for perfume shops",
+    "save": "Save",
+    "cancel": "Cancel",
+    "delete": "Delete",
+    "retry": "Retry",
+    "loading": "Loading…"
+  },
+  "designSystem": {
+    "title": "Design system",
+    "subtitle": "Milestone M0 preview — every token and base component in one place.",
+    "colors": "Colors",
+    "typography": "Typography",
+    "buttons": "Buttons",
+    "cards": "Cards",
+    "fields": "Text fields",
+    "sampleText": "The quick brown fox · 0123456789",
+    "cardTitle": "Layali",
+    "cardBody": "Oud oil 20% · White musk 10% · Alcohol 64%",
+    "fieldLabel": "Formula name",
+    "fieldPlaceholder": "e.g. Layali",
+    "fieldHelper": "Shown on receipts.",
+    "fieldErrorLabel": "Bottle size",
+    "fieldError": "Enter a size between 1 and 500 ml.",
+    "primary": "Primary",
+    "secondary": "Secondary",
+    "ghost": "Ghost",
+    "danger": "Danger",
+    "disabled": "Disabled",
+    "loadingButton": "Saving"
+  }
+}
