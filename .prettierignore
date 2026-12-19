@@ -1,0 +1,8 @@
+node_modules/
+.expo/
+dist/
+coverage/
+package-lock.json
+expo-env.d.ts
+# The spec is hand-formatted (Arabic tables); keep it untouched
+docs/
