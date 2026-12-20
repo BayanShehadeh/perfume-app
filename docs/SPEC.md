@@ -416,7 +416,8 @@ src/
     (app)/ formula/[id], formula/edit, sale/[id], customer/[id],
            material/[id], reports, settings
   domain/                     # منطق نقي بدون React، مع __tests__
-    units.ts  formula.ts  pricing.ts  stock.ts  money.ts
+    units.ts  formula.ts  pricing.ts  stock.ts
+    decimal.ts (نص ↔ عدد صحيح)  ratio.ts (كسور دقيقة)
   features/
     shop/ formulas/ sales/ customers/ inventory/ reports/ backup/
       components/  hooks/  schemas.ts
