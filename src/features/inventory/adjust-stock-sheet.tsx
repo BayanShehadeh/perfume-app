@@ -7,7 +7,7 @@ import { ScrollView, View } from 'react-native';
 import { FormTextField } from '@/components/form/form-text-field';
 import { SubmitButton } from '@/components/form/submit-button';
 import { useSave } from '@/components/form/use-save';
-import { SegmentedControl, Text } from '@/components/ui';
+import { ScreenTitle, SegmentedControl, Text } from '@/components/ui';
 import { inventoryRepository, type MaterialWithStock } from '@/db/repositories';
 import { isWholeUnit } from '@/domain/units';
 import { useFormatQuantity } from '@/lib/use-format-quantity';
@@ -55,8 +55,8 @@ function AdjustStockContent({ material }: { material: MaterialWithStock }) {
         paddingBottom: theme.spacing.xxl,
       }}
     >
-      <View style={{ gap: theme.spacing.xxs }}>
-        <Text variant="h1">{t('adjust.title')}</Text>
+      <View style={{ gap: theme.spacing.xs }}>
+        <ScreenTitle title={t('adjust.title')} />
         <Text color="textMuted" tabular>
           {t('adjust.current', { quantity: formatQuantity(onHandMilli, unit) })}
         </Text>

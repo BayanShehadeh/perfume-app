@@ -23,7 +23,7 @@ export function MaterialScreen() {
   if (!material) {
     return (
       <Screen contentStyle={styles.grow}>
-        <Header title="" onBack={router.back} backLabel={t('common.back')} />
+        <Header onBack={router.back} backLabel={t('common.back')} />
         <EmptyState icon={Package} title={t('common.notFound')} message="" />
       </Screen>
     );

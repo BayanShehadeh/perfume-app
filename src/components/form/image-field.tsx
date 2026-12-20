@@ -14,10 +14,19 @@ export type ImageFieldProps = {
   onChange: (uri: string | null) => void;
   addLabel: string;
   changeLabel: string;
+  /** Width and height of the crop. iOS always crops to a square. Defaults to a square. */
+  aspect?: [number, number];
 };
 
-/** Optional square image chosen from the photo library. */
-export function ImageField({ label, value, onChange, addLabel, changeLabel }: ImageFieldProps) {
+/** Optional image chosen from the photo library. */
+export function ImageField({
+  label,
+  value,
+  onChange,
+  addLabel,
+  changeLabel,
+  aspect = [1, 1],
+}: ImageFieldProps) {
   const theme = useTheme();
   const { t } = useTranslation();
   const [failed, setFailed] = useState(false);
@@ -28,7 +37,7 @@ export function ImageField({ label, value, onChange, addLabel, changeLabel }: Im
       const result = await ImagePicker.launchImageLibraryAsync({
         mediaTypes: ['images'],
         allowsEditing: true,
-        aspect: [1, 1],
+        aspect,
         quality: 0.8,
       });
       if (!result.canceled) onChange(result.assets[0].uri);
@@ -45,7 +54,14 @@ export function ImageField({ label, value, onChange, addLabel, changeLabel }: Im
         <Image
           source={{ uri: value }}
           accessibilityLabel={label}
-          style={[styles.image, { borderRadius: theme.radii.lg, borderColor: theme.colors.border }]}
+          style={[
+            styles.image,
+            {
+              aspectRatio: aspect[0] / aspect[1],
+              borderRadius: theme.radii.lg,
+              borderColor: theme.colors.border,
+            },
+          ]}
         />
       )}
       <View style={[styles.actions, { gap: theme.spacing.sm }]}>
@@ -64,6 +80,6 @@ export function ImageField({ label, value, onChange, addLabel, changeLabel }: Im
 }
 
 const styles = StyleSheet.create({
-  image: { width: 96, height: 96, borderWidth: 1 },
+  image: { height: 96, borderWidth: 1 },
   actions: { flexDirection: 'row', flexWrap: 'wrap' },
 });

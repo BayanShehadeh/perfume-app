@@ -1,8 +1,9 @@
 import { TriangleAlert } from 'lucide-react-native';
+import type { ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
 
-import { Card, iconSizes, iconStrokeWidth, Text } from '@/components/ui';
+import { AnimatedNumber, Card, iconSizes, iconStrokeWidth, Text } from '@/components/ui';
 import { lineCost } from '@/domain/pricing';
 import { formatCents, formatMicrosToCents, formatMl } from '@/lib/format';
 import { useFormatQuantity } from '@/lib/use-format-quantity';
@@ -53,19 +54,30 @@ export function Recipe({ quote, volumeMilli }: RecipeProps) {
             gap: theme.spacing.sm,
             paddingTop: theme.spacing.md,
             borderTopWidth: 1,
-            borderTopColor: theme.colors.border,
+            borderTopColor: theme.colors.accent,
           }}
         >
           <Row
             label={t('formula.cost')}
             value={
-              totalCostMicros === null ? t('formula.unknown') : formatMicrosToCents(totalCostMicros)
+              totalCostMicros === null ? (
+                t('formula.unknown')
+              ) : (
+                <AnimatedNumber value={totalCostMicros} format={formatMicrosToCents} />
+              )
             }
           />
           {priceCents !== null && profitMicros !== null && (
             <>
-              <Row label={t('formula.profit')} value={formatMicrosToCents(profitMicros)} />
-              <Row label={t('formula.price')} value={formatCents(priceCents)} large />
+              <Row
+                label={t('formula.profit')}
+                value={<AnimatedNumber value={profitMicros} format={formatMicrosToCents} />}
+              />
+              <Row
+                label={t('formula.price')}
+                value={<AnimatedNumber value={priceCents} format={formatCents} />}
+                large
+              />
             </>
           )}
           {withoutCost.length > 0 && (
@@ -84,7 +96,7 @@ export function Recipe({ quote, volumeMilli }: RecipeProps) {
 
 type RowProps = {
   label: string;
-  value: string;
+  value: ReactNode;
   details?: string;
   warning?: string;
   large?: boolean;

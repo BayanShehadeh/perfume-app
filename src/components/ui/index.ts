@@ -1,3 +1,5 @@
+export { AccentRule } from './accent-rule';
+export { AnimatedNumber, type AnimatedNumberProps } from './animated-number';
 export { Button, type ButtonProps, type ButtonSize, type ButtonVariant } from './button';
 export { Card, type CardProps } from './card';
 export { Chip, type ChipProps } from './chip';
@@ -8,6 +10,7 @@ export { iconSizes, iconStrokeWidth, type IconComponent } from './icon';
 export { IconButton, type IconButtonProps } from './icon-button';
 export { PickerModal, type PickerModalProps, type PickerOption } from './picker-modal';
 export { Screen, tabScreenEdges, type ScreenProps } from './screen';
+export { ScreenTitle, type ScreenTitleProps } from './screen-title';
 export { SearchField, type SearchFieldProps } from './search-field';
 export { SegmentedControl, type SegmentedControlProps } from './segmented-control';
 export { Text, type TextAlign, type TextProps } from './text';

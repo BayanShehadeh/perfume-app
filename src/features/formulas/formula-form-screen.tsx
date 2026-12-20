@@ -163,6 +163,7 @@ function FormulaFormContent({
               onChange={field.onChange}
               addLabel={t('formulaForm.addPhoto')}
               changeLabel={t('formulaForm.changePhoto')}
+              aspect={[4, 3]}
             />
           )}
         />

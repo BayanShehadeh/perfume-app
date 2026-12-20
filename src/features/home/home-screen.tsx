@@ -3,7 +3,7 @@ import { router } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
 
-import { Button, Card, Screen, tabScreenEdges, Text } from '@/components/ui';
+import { Button, Card, Screen, ScreenTitle, tabScreenEdges, Text } from '@/components/ui';
 import { useBottleSizes, useCurrentShop } from '@/features/shop/use-shop';
 import { formatCents, formatMl, formatPercent } from '@/lib/format';
 import { getImageUri } from '@/lib/image-storage';
@@ -30,7 +30,7 @@ export function HomeScreen() {
             style={[styles.logo, { borderRadius: theme.radii.lg }]}
           />
         )}
-        <Text variant="h1">{shop.name}</Text>
+        <ScreenTitle title={shop.name} />
 
         <Card>
           <View style={{ gap: theme.spacing.md }}>

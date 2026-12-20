@@ -101,8 +101,9 @@ test('creates a mixed formula and shows it at every size', async () => {
   expect(await screen.findByText('64 ml')).toBeOnTheScreen();
   expect(screen.getByText('40 drops')).toBeOnTheScreen();
   expect(screen.getByText('Glass bottle')).toBeOnTheScreen();
-  expect(screen.getByText('$54.78')).toBeOnTheScreen();
-  expect(screen.getByText('$110.00')).toBeOnTheScreen();
+  // The totals count up to their new value.
+  expect(await screen.findByText('$54.78')).toBeOnTheScreen();
+  expect(await screen.findByText('$110.00')).toBeOnTheScreen();
 
   await fireEvent.press(screen.getByRole('radio', { name: '12 ml' }));
   expect(await screen.findByText('7.7 ml')).toBeOnTheScreen();
@@ -149,7 +150,7 @@ test('reorders with screen reader actions, duplicates and searches', async () =>
   await type('Name', 'Night');
   await type('Profit margin for this formula, % (optional)', '50');
   await press('Save');
-  expect(await screen.findByText('Profit margin 50%')).toBeOnTheScreen();
+  expect(await screen.findByText(/Profit margin 50%/)).toBeOnTheScreen();
 
   const names = new Map(
     inventoryRepository

@@ -6,7 +6,7 @@ import { FormProvider, useForm } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
 import { BackHandler, StyleSheet, View } from 'react-native';
 
-import { Button, IconButton, Screen, Text } from '@/components/ui';
+import { Button, IconButton, Screen, ScreenTitle, Text } from '@/components/ui';
 import { useTheme } from '@/theme';
 
 import { PricingStep } from './components/pricing-step';
@@ -119,7 +119,7 @@ export function ShopSetupScreen() {
               />
             ))}
           </View>
-          <Text variant="h1">{t(`shopSetup.${key}.title`)}</Text>
+          <ScreenTitle title={t(`shopSetup.${key}.title`)} />
           <Text color="textMuted">{t(`shopSetup.${key}.subtitle`)}</Text>
         </View>
 

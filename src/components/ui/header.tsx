@@ -5,10 +5,11 @@ import { StyleSheet, View } from 'react-native';
 import { useTheme } from '@/theme';
 
 import { IconButton } from './icon-button';
-import { Text } from './text';
+import { ScreenTitle } from './screen-title';
 
 export type HeaderProps = {
-  title: string;
+  /** Leave it out when the page shows its title lower down. */
+  title?: string;
   /** Shows a back button. `backLabel` names it for screen readers. */
   onBack?: () => void;
   backLabel?: string;
@@ -22,9 +23,7 @@ export function Header({ title, onBack, backLabel = '', children }: HeaderProps)
   return (
     <View style={[styles.root, { gap: theme.spacing.xs, minHeight: theme.minTouchTarget }]}>
       {onBack && <IconButton icon={ArrowLeft} accessibilityLabel={backLabel} onPress={onBack} />}
-      <Text variant="h1" style={styles.title}>
-        {title}
-      </Text>
+      {title ? <ScreenTitle title={title} style={styles.title} /> : <View style={styles.title} />}
       {children}
     </View>
   );

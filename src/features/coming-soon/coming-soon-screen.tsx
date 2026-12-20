@@ -1,6 +1,12 @@
 import { useTranslation } from 'react-i18next';
 
-import { EmptyState, Screen, tabScreenEdges, Text, type IconComponent } from '@/components/ui';
+import {
+  EmptyState,
+  Screen,
+  ScreenTitle,
+  tabScreenEdges,
+  type IconComponent,
+} from '@/components/ui';
 
 export type ComingSoonScreenProps = {
   section: 'sell' | 'customers';
@@ -13,7 +19,7 @@ export function ComingSoonScreen({ section, icon }: ComingSoonScreenProps) {
 
   return (
     <Screen edges={tabScreenEdges} contentStyle={{ flexGrow: 1 }}>
-      <Text variant="h1">{t(`tabs.${section}`)}</Text>
+      <ScreenTitle title={t(`tabs.${section}`)} />
       <EmptyState icon={icon} title={t('comingSoon.title')} message={t(`comingSoon.${section}`)} />
     </Screen>
   );

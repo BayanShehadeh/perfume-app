@@ -5,7 +5,16 @@ import { useTranslation } from 'react-i18next';
 import { Alert, StyleSheet, View } from 'react-native';
 
 import { ChoiceChips } from '@/components/form/choice-chips';
-import { Button, Card, EmptyState, Header, IconButton, Screen, Text } from '@/components/ui';
+import {
+  Button,
+  Card,
+  EmptyState,
+  Header,
+  IconButton,
+  Screen,
+  ScreenTitle,
+  Text,
+} from '@/components/ui';
 import { formulaRepository, type FormulaWithLines } from '@/db/repositories';
 import type { Shop } from '@/db/schema';
 import { compareFormulas } from '@/domain/formula';
@@ -13,7 +22,7 @@ import { useCurrentShop } from '@/features/shop/use-shop';
 import { formatMl, formatPercent } from '@/lib/format';
 import { useTheme } from '@/theme';
 
-import { FormulaImage } from './components/formula-image';
+import { FormulaCover } from './components/formula-cover';
 import { useBottleQuote } from './use-bottle-quote';
 import { Recipe } from './components/recipe';
 import { toRecipe, useFormulas, useRecipeMaterials } from './use-formulas';
@@ -29,7 +38,7 @@ export function FormulaScreen() {
   if (!shop || !formula) {
     return (
       <Screen contentStyle={styles.grow}>
-        <Header title="" onBack={router.back} backLabel={t('common.back')} />
+        <Header onBack={router.back} backLabel={t('common.back')} />
         <EmptyState icon={FlaskConical} title={t('common.notFound')} message="" />
       </Screen>
     );
@@ -60,7 +69,7 @@ function FormulaDetails({ shop, formula, formulas }: FormulaDetailsProps) {
   return (
     <Screen>
       <View style={{ gap: theme.spacing.lg }}>
-        <Header title={name} onBack={router.back} backLabel={t('common.back')}>
+        <Header onBack={router.back} backLabel={t('common.back')}>
           {!formula.archivedAt && (
             <IconButton
               icon={Pencil}
@@ -72,19 +81,19 @@ function FormulaDetails({ shop, formula, formulas }: FormulaDetailsProps) {
 
         {formula.archivedAt && <Text color="textMuted">{t('formula.archivedNote')}</Text>}
 
-        <View style={[styles.summary, { gap: theme.spacing.md }]}>
-          <FormulaImage imageUri={formula.imageUri} size={96} />
-          <View style={styles.main}>
-            <Text variant="bodyStrong">{t(`formulas.${formula.type}`)}</Text>
-            {formula.customerName && (
-              <Text variant="h3" color="primary">
-                {formula.customerName}
-              </Text>
-            )}
-            <Text variant="small" color="textMuted" tabular>
-              {t('formula.margin', { margin: formatPercent(quote.marginBp) })}
+        {formula.imageUri && <FormulaCover imageUri={formula.imageUri} />}
+
+        <View style={{ gap: theme.spacing.xs }}>
+          <ScreenTitle title={name} large />
+          {formula.customerName && (
+            <Text variant="h3" color="primary">
+              {formula.customerName}
             </Text>
-          </View>
+          )}
+          <Text color="textMuted" tabular>
+            {t(`formulas.${formula.type}`)} ·{' '}
+            {t('formula.margin', { margin: formatPercent(quote.marginBp) })}
+          </Text>
         </View>
 
         <ChoiceChips
@@ -194,7 +203,6 @@ function Changes({ formula, parent }: { formula: FormulaWithLines; parent: Formu
 
 const styles = StyleSheet.create({
   grow: { flexGrow: 1 },
-  summary: { flexDirection: 'row', alignItems: 'center' },
   main: { flex: 1 },
   change: { flexDirection: 'row', alignItems: 'center' },
 });

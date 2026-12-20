@@ -3,7 +3,7 @@ import type { ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
 
-import { Button, Card, Screen, Text, TextField } from '@/components/ui';
+import { AccentRule, Button, Card, Screen, Text, TextField } from '@/components/ui';
 import { useTheme, type ColorToken, type TypographyVariant } from '@/theme';
 
 const swatches: ColorToken[] = [
@@ -46,7 +46,7 @@ export function DesignSystemScreen() {
           <Text variant="display" color="primary">
             {t('common.appName')}
           </Text>
-          <View style={[styles.accentRule, { backgroundColor: theme.colors.accent }]} />
+          <AccentRule />
           <Text variant="h2">{t('designSystem.title')}</Text>
           <Text color="textMuted">{t('designSystem.subtitle')}</Text>
         </View>
@@ -145,7 +145,6 @@ function Section({ title, children }: { title: string; children: ReactNode }) {
 }
 
 const styles = StyleSheet.create({
-  accentRule: { width: 48, height: 2 },
   swatchGrid: { flexDirection: 'row', flexWrap: 'wrap' },
   // Three columns; maxWidth stops a lone last item stretching across the row.
   swatch: { flexBasis: '30%', flexGrow: 1, maxWidth: '32%' },
