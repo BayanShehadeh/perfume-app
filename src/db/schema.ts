@@ -211,4 +211,7 @@ export const stockMovements = sqliteTable(
 
 export type Shop = typeof shops.$inferSelect;
 export type RoundingMode = Shop['roundingMode'];
+export type Material = typeof materials.$inferSelect;
+export type MaterialKind = Material['kind'];
+export type StockMovement = typeof stockMovements.$inferSelect;
 export type BottleSize = typeof bottleSizes.$inferSelect;

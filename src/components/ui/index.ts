@@ -3,6 +3,7 @@ export { Card, type CardProps } from './card';
 export { Chip, type ChipProps } from './chip';
 export { EmptyState, type EmptyStateProps } from './empty-state';
 export { ErrorState, type ErrorStateProps } from './error-state';
+export { Header, type HeaderProps } from './header';
 export { iconSizes, iconStrokeWidth, type IconComponent } from './icon';
 export { IconButton, type IconButtonProps } from './icon-button';
 export { Screen, tabScreenEdges, type ScreenProps } from './screen';

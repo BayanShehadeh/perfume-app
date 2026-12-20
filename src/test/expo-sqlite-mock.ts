@@ -18,7 +18,7 @@ export function openDatabaseSync() {
             return { changes: 0, lastInsertRowId: 0, getAllSync: () => rows };
           }
           const { changes, lastInsertRowid } = statement.run(...params);
-          const tableName = /^insert into "(\w+)"/i.exec(source)?.[1];
+          const tableName = /^(?:insert into|update|delete from) "(\w+)"/i.exec(source)?.[1];
           // Like the native module, listeners hear about a change after the current call stack.
           if (tableName) setTimeout(() => listeners.forEach((notify) => notify({ tableName })));
           return { changes, lastInsertRowId: Number(lastInsertRowid), getAllSync: () => [] };

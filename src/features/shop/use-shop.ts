@@ -1,13 +1,12 @@
 import { shopRepository } from '@/db/repositories';
 import { useLiveQuery } from '@/db/use-live-query';
 
-/** The current shop: undefined while loading, null before setup. */
+/** The current shop; null before setup. */
 export function useCurrentShop() {
-  const { data, error, updatedAt } = useLiveQuery(shopRepository.currentShopQuery());
-  return { shop: updatedAt ? (data[0] ?? null) : undefined, error };
+  const { data: shop, error } = useLiveQuery(shopRepository.currentShop());
+  return { shop, error };
 }
 
 export function useBottleSizes(shopId: string) {
-  const { data } = useLiveQuery(shopRepository.bottleSizesQuery(shopId), [shopId]);
-  return data;
+  return useLiveQuery(shopRepository.bottleSizes(shopId)).data ?? [];
 }

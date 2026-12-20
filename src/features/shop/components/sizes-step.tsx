@@ -3,12 +3,12 @@ import { useController, useFormContext } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
 
+import { useFieldError } from '@/components/form/use-field-error';
 import { Button, Chip, Text, TextField } from '@/components/ui';
 import { formatMl } from '@/lib/format';
 import { useTheme } from '@/theme';
 
 import { parseBottleSize, type ShopSetupForm } from '../schemas';
-import { useFieldError } from '../use-field-error';
 
 const commonSizes = [10_000, 12_000, 20_000, 30_000, 50_000, 100_000];
 
@@ -71,7 +71,7 @@ export function SizesStep() {
             setCustomSize(text);
             setCustomInvalid(false);
           }}
-          error={customInvalid ? t('shopSetup.errors.sizeInvalid') : undefined}
+          error={customInvalid ? t('errors.sizeInvalid') : undefined}
           keyboardType="decimal-pad"
           onSubmitEditing={addCustomSize}
         />

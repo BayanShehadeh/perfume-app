@@ -47,6 +47,21 @@
           "cameraPermission": false,
           "microphonePermission": false
         }
+      ],
+      [
+        "@react-native-community/datetimepicker",
+        {
+          "android": {
+            "datePicker": {
+              "colorAccent": {
+                "light": "#6E1423"
+              },
+              "headerBackground": {
+                "light": "#6E1423"
+              }
+            }
+          }
+        }
       ]
     ],
     "experiments": {

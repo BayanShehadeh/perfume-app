@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { EmptyState, Screen, tabScreenEdges, Text, type IconComponent } from '@/components/ui';
 
 export type ComingSoonScreenProps = {
-  section: 'formulas' | 'sell' | 'customers' | 'inventory';
+  section: 'formulas' | 'sell' | 'customers';
   icon: IconComponent;
 };
 

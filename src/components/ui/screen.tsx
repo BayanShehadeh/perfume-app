@@ -1,5 +1,13 @@
 import type { ReactNode } from 'react';
-import { ScrollView, StyleSheet, View, type StyleProp, type ViewStyle } from 'react-native';
+import {
+  KeyboardAvoidingView,
+  Platform,
+  ScrollView,
+  StyleSheet,
+  View,
+  type StyleProp,
+  type ViewStyle,
+} from 'react-native';
 import { SafeAreaView, type Edge } from 'react-native-safe-area-context';
 
 import { useTheme } from '@/theme';
@@ -46,14 +54,20 @@ export function Screen({
   return (
     <SafeAreaView edges={edges} style={[styles.root, { backgroundColor: theme.colors.background }]}>
       {scroll ? (
-        <ScrollView
-          contentContainerStyle={styles.scrollContent}
-          automaticallyAdjustKeyboardInsets
-          keyboardShouldPersistTaps="handled"
-          showsVerticalScrollIndicator={false}
+        // Android draws the app behind the keyboard; iOS is handled by the ScrollView insets.
+        <KeyboardAvoidingView
+          behavior={Platform.OS === 'android' ? 'padding' : undefined}
+          style={styles.fill}
         >
-          <View style={innerStyle}>{children}</View>
-        </ScrollView>
+          <ScrollView
+            contentContainerStyle={styles.scrollContent}
+            automaticallyAdjustKeyboardInsets
+            keyboardShouldPersistTaps="handled"
+            showsVerticalScrollIndicator={false}
+          >
+            <View style={innerStyle}>{children}</View>
+          </ScrollView>
+        </KeyboardAvoidingView>
       ) : (
         <View style={[innerStyle, styles.fill]}>{children}</View>
       )}

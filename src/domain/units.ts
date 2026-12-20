@@ -1,7 +1,10 @@
+import { MILLI_DIGITS, parseDecimal } from './decimal';
 import { multiply, ratio, roundTo, type Ratio } from './ratio';
 
 /** Units a formula can measure. Packaging is counted in pieces and never part of a formula. */
 export type MeasuredUnit = 'ml' | 'g' | 'drop';
+
+export type Unit = MeasuredUnit | 'piece';
 
 export type UnitConversion = {
   unit: MeasuredUnit;
@@ -34,3 +37,10 @@ export const fromMl = (mlMilli: Ratio, material: UnitConversion): Ratio =>
 /** What can really be measured: 0.1 ml, 0.1 g or one whole drop — SPEC §5.4. */
 export const roundQuantity = (quantityMilli: Ratio, unit: MeasuredUnit): number =>
   roundTo(quantityMilli, unit === 'drop' ? 1000 : 100);
+
+/** Reads a typed quantity as milli-units. Drops and pieces must be whole; null when invalid. */
+export function parseQuantity(input: string, unit: Unit): number | null {
+  const quantityMilli = parseDecimal(input, MILLI_DIGITS);
+  const mustBeWhole = unit === 'drop' || unit === 'piece';
+  return quantityMilli !== null && mustBeWhole && quantityMilli % 1000 !== 0 ? null : quantityMilli;
+}

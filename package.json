@@ -25,6 +25,8 @@
     "@expo-google-fonts/ibm-plex-sans-arabic": "^0.4.2",
     "@expo/ui": "~58.2.0",
     "@hookform/resolvers": "^7.0.24",
+    "@react-native-community/datetimepicker": "9.2.1",
+    "@shopify/flash-list": "~2.3.2",
     "drizzle-orm": "^0.45.4",
     "expo": "~58.1.4",
     "expo-constants": "~58.0.16",
@@ -85,7 +87,7 @@
       "<rootDir>/jest.setup.ts"
     ],
     "transformIgnorePatterns": [
-      "node_modules/(?!((jest-)?react-native|@react-native(-community)?)|expo(nent)?|@expo(nent)?/.*|@expo-google-fonts/.*|react-navigation|@react-navigation/.*|@sentry/react-native|native-base|react-native-svg|standard-navigation)"
+      "node_modules/(?!((jest-)?react-native|@react-native(-community)?)|expo(nent)?|@expo(nent)?/.*|@expo-google-fonts/.*|@shopify/flash-list|react-navigation|@react-navigation/.*|@sentry/react-native|native-base|react-native-svg|standard-navigation)"
     ],
     "collectCoverageFrom": [
       "src/**/*.{ts,tsx}",

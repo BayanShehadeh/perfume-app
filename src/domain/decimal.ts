@@ -6,6 +6,7 @@
 /** Digits after the decimal point kept by each stored scale. */
 export const MILLI_DIGITS = 3;
 export const BASIS_POINT_DIGITS = 2;
+export const MICRO_DIGITS = 6;
 
 /** Parses "2.5" into 2500 for 3 digits. Returns null if it is not a valid positive decimal. */
 export function parseDecimal(input: string, digits: number): number | null {

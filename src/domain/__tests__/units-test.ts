@@ -1,5 +1,5 @@
 import { toNumber } from '../ratio';
-import { fromMl, roundQuantity, toMl } from '../units';
+import { fromMl, parseQuantity, roundQuantity, toMl } from '../units';
 
 const defaults = { dropsPerMl: 20, densityGPerMlMilli: 1000 };
 const custom = { dropsPerMl: 25, densityGPerMlMilli: 800 };
@@ -35,5 +35,20 @@ describe('roundQuantity', () => {
     ['drop', 499, 0],
   ] as const)('%s: %i becomes %i', (unit, exact, rounded) => {
     expect(roundQuantity({ n: BigInt(exact), d: 1n }, unit)).toBe(rounded);
+  });
+});
+
+describe('parseQuantity', () => {
+  test.each([
+    ['2.5', 'ml', 2_500],
+    ['0.125', 'g', 125],
+    ['40', 'drop', 40_000],
+    ['12', 'piece', 12_000],
+    ['2.5', 'drop', null],
+    ['1.5', 'piece', null],
+    ['abc', 'ml', null],
+    ['', 'piece', null],
+  ] as const)('reads %j %s as %s', (input, unit, expected) => {
+    expect(parseQuantity(input, unit)).toBe(expected);
   });
 });

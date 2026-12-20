@@ -2,6 +2,7 @@ import { and, asc, eq, isNull } from 'drizzle-orm';
 
 import { uuid } from '@/lib/uuid';
 
+import { liveQuery } from '../live-query';
 import { bottleSizes, shops, type RoundingMode } from '../schema';
 import type { AppDatabase } from '../types';
 
@@ -17,14 +18,18 @@ export type SetUpShopInput = {
 export function createShopRepository(db: AppDatabase) {
   return {
     /** v1 has a single shop, created by the setup screen. */
-    currentShopQuery: () => db.select().from(shops).limit(1),
+    currentShop: () =>
+      liveQuery('shop', [shops], () => db.select().from(shops).limit(1).all().at(0) ?? null),
 
-    bottleSizesQuery: (shopId: string) =>
-      db
-        .select()
-        .from(bottleSizes)
-        .where(and(eq(bottleSizes.shopId, shopId), isNull(bottleSizes.archivedAt)))
-        .orderBy(asc(bottleSizes.sortOrder)),
+    bottleSizes: (shopId: string) =>
+      liveQuery(`bottleSizes:${shopId}`, [bottleSizes], () =>
+        db
+          .select()
+          .from(bottleSizes)
+          .where(and(eq(bottleSizes.shopId, shopId), isNull(bottleSizes.archivedAt)))
+          .orderBy(asc(bottleSizes.sortOrder))
+          .all(),
+      ),
 
     /** Creates the shop with its bottle sizes; either everything is saved or nothing is. */
     setUp({ bottleVolumesMilli, ...shop }: SetUpShopInput): string {

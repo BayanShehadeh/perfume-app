@@ -5,17 +5,16 @@ import { Controller, useFormContext } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
 
-import { Button, Text, TextField } from '@/components/ui';
+import { FormTextField } from '@/components/form/form-text-field';
+import { Button, Text } from '@/components/ui';
 import { useTheme } from '@/theme';
 
 import type { ShopSetupForm } from '../schemas';
-import { useFieldError } from '../use-field-error';
 
 export function ProfileStep() {
   const theme = useTheme();
   const { t } = useTranslation();
   const { control } = useFormContext<ShopSetupForm>();
-  const fieldError = useFieldError();
   const [pickFailed, setPickFailed] = useState(false);
 
   const pickLogo = async (onPicked: (uri: string) => void) => {
@@ -36,22 +35,13 @@ export function ProfileStep() {
 
   return (
     <View style={{ gap: theme.spacing.lg }}>
-      <Controller
+      <FormTextField
         control={control}
         name="name"
-        render={({ field, fieldState }) => (
-          <TextField
-            ref={field.ref}
-            label={t('shopSetup.profile.name')}
-            placeholder={t('shopSetup.profile.namePlaceholder')}
-            helperText={t('shopSetup.profile.nameHelper')}
-            value={field.value}
-            onChangeText={field.onChange}
-            onBlur={field.onBlur}
-            error={fieldError(fieldState.error)}
-            autoCapitalize="words"
-          />
-        )}
+        label={t('shopSetup.profile.name')}
+        placeholder={t('shopSetup.profile.namePlaceholder')}
+        helperText={t('shopSetup.profile.nameHelper')}
+        autoCapitalize="words"
       />
 
       <Controller

@@ -2,7 +2,7 @@
 
 Offline formula, inventory & pricing manager for perfume filling shops: save house & customer formulas, auto-scale mixed units (%, ml, g, drops) to any bottle size, and price every bottle from real cost.
 
-**Status:** 🚧 In development — milestone M2 (calculation engine).
+**Status:** 🚧 In development — milestone M3 (inventory).
 
 ## Stack
 

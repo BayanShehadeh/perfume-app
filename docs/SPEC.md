@@ -328,13 +328,14 @@ Material picker · Customer picker · Formula picker · Size picker · Stock adj
 | اللغة | TypeScript (`strict: true`) | |
 | التنقل | Expo Router (typed routes) | |
 | قاعدة البيانات | **expo-sqlite** | قاعدة SQL حقيقية على الجهاز، مناسبة للعلاقات والتقارير |
-| الوصول للبيانات | **Drizzle ORM** + drizzle-kit | استعلامات مُنمّطة بـ TypeScript، وترحيلات (migrations) منظمة، و`useLiveQuery` لتحديث الشاشات تلقائياً عند تغيّر البيانات |
+| الوصول للبيانات | **Drizzle ORM** + drizzle-kit | استعلامات مُنمّطة بـ TypeScript، وترحيلات (migrations) منظمة، و`useLiveQuery` خاص بنا (`src/db/use-live-query.ts`) لتحديث الشاشات تلقائياً عند تغيّر أي جدول تعتمد عليه |
 | النسخ الاحتياطي | expo-file-system + expo-sharing + expo-document-picker | |
 | حالة الواجهة | Zustand | للحالة المؤقتة فقط: مسودة البيع، والفلاتر |
 | النماذج | React Hook Form + Zod | نفس مخطط Zod للتحقق في كل مكان |
 | الترجمة | i18next + expo-localization | |
 | الحركات | Reanimated + Gesture Handler + expo-haptics | |
-| اللوحات السفلية | @gorhom/bottom-sheet | |
+| اللوحات السفلية | `formSheet` من Expo Router | لوحة النظام الأصلية، بدون مكتبة إضافية |
+| اختيار التاريخ | @react-native-community/datetimepicker | |
 | القوائم | FlashList | |
 | الصور | expo-image + expo-image-picker | |
 | الإيصال | react-native-view-shot + expo-sharing | |
@@ -414,7 +415,8 @@ src/
     (onboarding)/ welcome, shop-setup
     (app)/(tabs)/ index, formulas, sell, customers, inventory
     (app)/ formula/[id], formula/edit, sale/[id], customer/[id],
-           material/[id], reports, settings
+           material/[id], material/form, material/purchase,
+           material/adjust, reports, settings
   domain/                     # منطق نقي بدون React، مع __tests__
     units.ts  formula.ts  pricing.ts  stock.ts
     decimal.ts (نص ↔ عدد صحيح)  ratio.ts (كسور دقيقة)

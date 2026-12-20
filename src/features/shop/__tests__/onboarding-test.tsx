@@ -126,7 +126,7 @@ describe('next launches', () => {
       ['Formulas', 'Your house and customer formulas will be here.'],
       ['Sell', 'You will fill and sell bottles from here.'],
       ['Customers', 'Your customers and their purchases will be here.'],
-      ['Inventory', 'Your materials, bottles and stock will be here.'],
+      ['Inventory', 'No materials yet'],
     ]) {
       await fireEvent.press(screen.getByLabelText(new RegExp(`^${tab}`)));
       expect(await screen.findByText(message)).toBeOnTheScreen();

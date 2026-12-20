@@ -9,7 +9,10 @@
     "loading": "Loading…",
     "back": "Back",
     "next": "Next",
-    "remove": "Remove"
+    "remove": "Remove",
+    "edit": "Edit",
+    "saveFailed": "This could not be saved. Please try again.",
+    "notFound": "This item could not be found."
   },
   "startup": {
     "errorTitle": "We could not open your data",
@@ -52,13 +55,6 @@
       "custom": "Another size (ml)",
       "customPlaceholder": "e.g. 75",
       "add": "Add size"
-    },
-    "errors": {
-      "nameRequired": "Enter your shop name.",
-      "nameTooLong": "Use 60 characters or fewer.",
-      "marginInvalid": "Enter a margin between 0 and 1000.",
-      "sizesRequired": "Select at least one size.",
-      "sizeInvalid": "Enter a size above 0 and up to 500 ml."
     }
   },
   "tabs": {
@@ -72,13 +68,152 @@
     "title": "Coming soon",
     "formulas": "Your house and customer formulas will be here.",
     "sell": "You will fill and sell bottles from here.",
-    "customers": "Your customers and their purchases will be here.",
-    "inventory": "Your materials, bottles and stock will be here."
+    "customers": "Your customers and their purchases will be here."
   },
   "home": {
     "margin": "Profit margin",
     "rounding": "Price rounding",
     "sizes": "Bottle sizes"
+  },
+  "inventory": {
+    "materials": "Materials",
+    "packaging": "Packaging",
+    "view": "Type of item",
+    "lowStock": "Low stock",
+    "archived": "Archived",
+    "addMaterial": "Add material",
+    "addPackaging": "Add packaging",
+    "emptyMaterials": "No materials yet",
+    "emptyMaterialsBody": "Add the oils, alcohol and fixatives you use.",
+    "emptyPackaging": "No packaging yet",
+    "emptyPackagingBody": "Add your bottles and boxes.",
+    "emptyLow": "Nothing is running low",
+    "emptyLowBody": "Items appear here when they reach their low stock limit.",
+    "emptyArchived": "Nothing archived",
+    "emptyArchivedBody": "Items you archive are kept here.",
+    "costPer": "{{cost}} per {{unit}}",
+    "costUnknown": "Cost unknown",
+    "status": {
+      "ok": "In stock",
+      "low": "Low stock",
+      "negative": "Below zero"
+    }
+  },
+  "units": {
+    "ml": "ml",
+    "g": "g",
+    "drop": "drop",
+    "piece": "piece"
+  },
+  "unitsPlural": {
+    "ml": "ml",
+    "g": "g",
+    "drop": "drops",
+    "piece": "pieces"
+  },
+  "unitNames": {
+    "ml": "Milliliters (ml)",
+    "g": "Grams (g)",
+    "drop": "Drops",
+    "piece": "Pieces"
+  },
+  "quantity": {
+    "ml": "{{value}} ml",
+    "g": "{{value}} g",
+    "drop_one": "{{value}} drop",
+    "drop_other": "{{value}} drops",
+    "piece_one": "{{value}} piece",
+    "piece_other": "{{value}} pieces"
+  },
+  "kinds": {
+    "oil": "Oil",
+    "alcohol": "Alcohol",
+    "fixative": "Fixative",
+    "other": "Other",
+    "packaging": "Packaging"
+  },
+  "material": {
+    "onHand": "On hand",
+    "averageCost": "Cost",
+    "lowStockLimit": "Low stock limit",
+    "usedIn": "Used in",
+    "formulas_one": "{{count}} formula",
+    "formulas_other": "{{count}} formulas",
+    "negativeHint": "More was used than recorded. Record a purchase or correct the count.",
+    "costHint": "Record a purchase or enter a cost, so bottles can be priced.",
+    "recordPurchase": "Record purchase",
+    "adjustStock": "Adjust stock",
+    "history": "Stock history",
+    "noHistory": "No movements yet.",
+    "archive": "Archive",
+    "restore": "Restore",
+    "archiveTitle": "Archive {{name}}?",
+    "archiveBody": "It can no longer be added to formulas. Its history is kept and you can restore it.",
+    "archivedNote": "This item is archived."
+  },
+  "materialForm": {
+    "newMaterial": "New material",
+    "newPackaging": "New packaging",
+    "editTitle": "Edit item",
+    "name": "Name",
+    "materialPlaceholder": "e.g. Oud oil",
+    "packagingPlaceholder": "e.g. 50 ml glass bottle",
+    "kind": "Type",
+    "unit": "Measured in",
+    "unitLocked": "The unit cannot change because this material already has stock movements or formulas.",
+    "dropsPerMl": "Drops in 1 ml",
+    "dropsHelper": "20 fits most droppers.",
+    "density": "Weight of 1 ml (g)",
+    "densityHelper": "Use 1 if you are not sure.",
+    "lowStock": "Low stock limit ({{unit}})",
+    "lowStockHelper": "You are warned at this amount or less.",
+    "cost": "Cost per {{unit}} in $ (optional)",
+    "costHelper": "Used until you record a purchase."
+  },
+  "purchase": {
+    "title": "Record purchase",
+    "quantity": "Quantity ({{unit}})",
+    "totalCost": "Total cost ($)",
+    "totalCostHelper": "What you paid for the whole quantity.",
+    "date": "Date",
+    "supplier": "Supplier (optional)",
+    "note": "Note (optional)"
+  },
+  "adjust": {
+    "title": "Adjust stock",
+    "mode": "Reason",
+    "count": "Correct count",
+    "waste": "Spilled or damaged",
+    "counted": "Counted amount ({{unit}})",
+    "wasted": "Amount lost ({{unit}})",
+    "current": "Current stock: {{quantity}}",
+    "note": "Note (optional)"
+  },
+  "movements": {
+    "purchase": "Purchase",
+    "sale": "Sale",
+    "adjustment": "Count corrected",
+    "waste": "Spilled or damaged",
+    "void": "Sale voided"
+  },
+  "errors": {
+    "nameRequired": "Enter your shop name.",
+    "nameTooLong": "Use 60 characters or fewer.",
+    "marginInvalid": "Enter a margin between 0 and 1000.",
+    "sizesRequired": "Select at least one size.",
+    "sizeInvalid": "Enter a size above 0 and up to 500 ml.",
+    "materialNameRequired": "Enter a name.",
+    "nameTaken": "You already have an active item with this name.",
+    "quantityInvalid": "Enter a quantity above 0.",
+    "wholeQuantity": "Enter a whole number above 0.",
+    "countInvalid": "Enter the amount you counted.",
+    "wholeCount": "Enter a whole number.",
+    "countUnchanged": "This is already the current stock.",
+    "costInvalid": "Enter an amount in dollars, for example 12.50.",
+    "dropsInvalid": "Enter a whole number between 1 and 100.",
+    "densityInvalid": "Enter a density between 0.1 and 5.",
+    "thresholdInvalid": "Enter 0 or more.",
+    "textTooLong": "This text is too long."
   },
   "designSystem": {
     "title": "Design system",

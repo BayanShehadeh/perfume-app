@@ -14,7 +14,7 @@ export function parseBottleSize(input: string): number | null {
   return volume !== null && volume > 0 && volume <= MAX_VOLUME_MILLI ? volume : null;
 }
 
-/** Error messages are keys under `shopSetup.errors` in the translation file. */
+/** Error messages are keys under `errors` in the translation file. */
 export const shopSetupSchema = z.object({
   name: z.string().trim().min(1, 'nameRequired').max(60, 'nameTooLong'),
   /** Temporary file returned by the image picker. */

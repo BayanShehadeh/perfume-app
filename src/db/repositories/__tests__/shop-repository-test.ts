@@ -18,14 +18,14 @@ function setup() {
 
 describe('shop repository', () => {
   test('has no shop before setup', () => {
-    expect(setup().repository.currentShopQuery().all()).toEqual([]);
+    expect(setup().repository.currentShop().run()).toBeNull();
   });
 
   test('saves the shop with its defaults', () => {
     const { repository } = setup();
     const id = repository.setUp(input);
 
-    expect(repository.currentShopQuery().all()).toEqual([
+    expect(repository.currentShop().run()).toEqual(
       expect.objectContaining({
         id,
         name: 'Layali Perfumes',
@@ -36,14 +36,14 @@ describe('shop repository', () => {
         isDemo: false,
         createdAt: expect.any(Date),
       }),
-    ]);
+    );
   });
 
   test('saves bottle sizes from smallest to largest, without duplicates', () => {
     const { repository } = setup();
     const id = repository.setUp({ ...input, bottleVolumesMilli: [100000, 12000, 100000, 50000] });
 
-    const volumes = repository.bottleSizesQuery(id).all();
+    const volumes = repository.bottleSizes(id).run();
     expect(volumes.map((size) => size.volumeMlMilli)).toEqual([12000, 50000, 100000]);
   });
 
