@@ -20,6 +20,9 @@
     "errorTitle": "We could not open your data",
     "errorMessage": "Your data has not been changed. Please try again."
   },
+  "intro": {
+    "skip": "Skips the opening animation"
+  },
   "welcome": {
     "body": "Save your formulas, fill any bottle size and know the real cost of every sale. Works without internet.",
     "setUp": "Set up my shop",
