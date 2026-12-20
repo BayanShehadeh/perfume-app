@@ -92,7 +92,7 @@ export function Intro({ onDrawn, leaving, onFinish }: IntroProps) {
       >
         <PerfumeBottle time={time} width={Math.min(Math.min(width, height) * 0.45, 240)} />
         <Animated.View style={name}>
-          <Text variant="display" color="onPrimary" maxFontSizeMultiplier={1.3} style={styles.word}>
+          <Text variant="display" color="accent" maxFontSizeMultiplier={1.3} style={styles.word}>
             {t('common.appName')}
           </Text>
         </Animated.View>
