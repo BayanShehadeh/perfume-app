@@ -1,5 +1,9 @@
 This is an Expo/React Native mobile application. Prioritize mobile-first patterns, performance, and cross-platform compatibility.
 
+## Start here
+
+Read `docs/PROGRESS.md` before any work: what is done, what comes next, and the agreed working rules (no commits, pushes or branches by the agent; no attribution lines in commit messages). `docs/SPEC.md` is the reference for what to build. Update `docs/PROGRESS.md` when a milestone or a piece of it is finished.
+
 ## Expo has changed — do not trust your training data
 
 Expo ships breaking changes every SDK release. APIs you remember are likely renamed, moved, or removed. Before writing any code that touches an Expo, EAS, or React Native API:
