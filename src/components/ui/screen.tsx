@@ -45,6 +45,7 @@ export function Screen({
       {scroll ? (
         <ScrollView
           contentContainerStyle={styles.scrollContent}
+          automaticallyAdjustKeyboardInsets
           keyboardShouldPersistTaps="handled"
           showsVerticalScrollIndicator={false}
         >

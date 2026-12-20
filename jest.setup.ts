@@ -1,0 +1,4 @@
+// The native random generator does not exist in Node.
+jest.mock('expo-crypto', () => ({
+  randomUUID: () => jest.requireActual<typeof import('node:crypto')>('node:crypto').randomUUID(),
+}));

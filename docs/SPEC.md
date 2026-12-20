@@ -397,12 +397,15 @@ stock_movements  material_id, type('purchase'|'sale'|'adjustment'|'waste'|'void'
                  quantity_milli (موجب أو سالب), total_cost_micros? (للشراء),
                  supplier?, sale_id?, note?, occurred_at
 sales            code, customer_id?, formula_id, formula_name_snapshot,
-                 volume_ml_milli, materials_cost_micros, packaging_cost_micros,
-                 margin_bp, computed_price_cents, final_price_cents,
+                 volume_ml_milli, materials_cost_micros?, packaging_cost_micros?,
+                 margin_bp, computed_price_cents?, final_price_cents,
                  occurred_at, voided_at?, note?
 sale_lines       sale_id, material_id, material_name_snapshot, unit,
-                 quantity_milli, unit_cost_micros, cost_micros
+                 quantity_milli, unit_cost_micros?, cost_micros?
 ```
+- حقول التكلفة والسعر المحسوب في `sales` و `sale_lines` تكون فارغة عندما تكون تكلفة مادة غير معروفة (قسم 5.6).
+- جدول `shops` لا يحتوي `shop_id`، لأن `id` هو معرّف المحل نفسه.
+- `logo_uri` مسار نسبي داخل مجلد مستندات التطبيق، لأن المسار الكامل قد يتغير بعد تحديث التطبيق.
 
 ### 8.5 بنية المجلدات
 ```

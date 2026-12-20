@@ -6,7 +6,65 @@
     "cancel": "Cancel",
     "delete": "Delete",
     "retry": "Retry",
-    "loading": "Loading…"
+    "loading": "Loading…",
+    "back": "Back",
+    "next": "Next",
+    "remove": "Remove"
+  },
+  "startup": {
+    "errorTitle": "We could not open your data",
+    "errorMessage": "Your data has not been changed. Please try again."
+  },
+  "welcome": {
+    "body": "Save your formulas, fill any bottle size and know the real cost of every sale. Works without internet.",
+    "setUp": "Set up my shop",
+    "demo": "Explore with demo data",
+    "demoSoon": "Demo data is coming soon."
+  },
+  "shopSetup": {
+    "progress": "Step {{current}} of {{total}}",
+    "finish": "Finish setup",
+    "saveFailed": "Your shop could not be saved. Please try again.",
+    "profile": {
+      "title": "Your shop",
+      "subtitle": "This is how customers will see you.",
+      "name": "Shop name",
+      "namePlaceholder": "e.g. Layali Perfumes",
+      "nameHelper": "Shown on receipts.",
+      "logo": "Logo (optional)",
+      "addLogo": "Add logo",
+      "changeLogo": "Change logo",
+      "logoFailed": "The photo could not be opened. Please try another one."
+    },
+    "pricing": {
+      "title": "Pricing",
+      "subtitle": "Used to suggest a price for every bottle. You can change it at any sale.",
+      "margin": "Profit margin (%)",
+      "marginHelper": "100% means a bottle that costs $10 sells for $20.",
+      "roundTo": "Round prices to",
+      "direction": "Rounding",
+      "up": "Always up",
+      "nearest": "Nearest"
+    },
+    "sizes": {
+      "title": "Bottle sizes",
+      "subtitle": "Select the sizes you sell.",
+      "custom": "Another size (ml)",
+      "customPlaceholder": "e.g. 75",
+      "add": "Add size"
+    },
+    "errors": {
+      "nameRequired": "Enter your shop name.",
+      "nameTooLong": "Use 60 characters or fewer.",
+      "marginInvalid": "Enter a margin between 0 and 1000.",
+      "sizesRequired": "Select at least one size.",
+      "sizeInvalid": "Enter a size above 0 and up to 500 ml."
+    }
+  },
+  "home": {
+    "margin": "Profit margin",
+    "rounding": "Price rounding",
+    "sizes": "Bottle sizes"
   },
   "designSystem": {
     "title": "Design system",

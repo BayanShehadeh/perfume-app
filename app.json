@@ -38,6 +38,15 @@
         {
           "supportsRTL": false
         }
+      ],
+      "expo-sqlite",
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "Tarkeeb uses your photos to set your shop logo.",
+          "cameraPermission": false,
+          "microphonePermission": false
+        }
       ]
     ],
     "experiments": {

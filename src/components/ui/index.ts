@@ -1,6 +1,10 @@
 export { Button, type ButtonProps, type ButtonSize, type ButtonVariant } from './button';
 export { Card, type CardProps } from './card';
+export { Chip, type ChipProps } from './chip';
+export { ErrorState, type ErrorStateProps } from './error-state';
 export { iconSizes, iconStrokeWidth, type IconComponent } from './icon';
+export { IconButton, type IconButtonProps } from './icon-button';
 export { Screen, type ScreenProps } from './screen';
+export { SegmentedControl, type SegmentedControlProps } from './segmented-control';
 export { Text, type TextAlign, type TextProps } from './text';
 export { TextField, type TextFieldProps } from './text-field';

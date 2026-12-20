@@ -4,7 +4,7 @@ const expoConfig = require('eslint-config-expo/flat');
 const eslintPluginPrettierRecommended = require('eslint-plugin-prettier/recommended');
 
 module.exports = defineConfig([
-  globalIgnores(['dist/*', '.expo/*', 'coverage/*', 'expo-env.d.ts']),
+  globalIgnores(['dist/*', '.expo/*', 'coverage/*', 'expo-env.d.ts', 'src/db/migrations/*']),
   expoConfig,
   eslintPluginPrettierRecommended,
 ]);
