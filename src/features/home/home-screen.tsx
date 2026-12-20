@@ -3,7 +3,7 @@ import { router } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
 
-import { Button, Card, Screen, Text } from '@/components/ui';
+import { Button, Card, Screen, tabScreenEdges, Text } from '@/components/ui';
 import { getLogoUri } from '@/features/shop/logo-storage';
 import { useBottleSizes, useCurrentShop } from '@/features/shop/use-shop';
 import { formatCents, formatMl, formatPercent } from '@/lib/format';
@@ -21,7 +21,7 @@ export function HomeScreen() {
   const rounding = `${formatCents(shop.roundingStepCents)} · ${t(`shopSetup.pricing.${shop.roundingMode}`)}`;
 
   return (
-    <Screen>
+    <Screen edges={tabScreenEdges}>
       <View style={{ gap: theme.spacing.lg }}>
         {shop.logoUri && (
           <Image

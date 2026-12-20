@@ -57,7 +57,7 @@ function RootNavigator({ onRetry }: { onRetry: () => void }) {
   return (
     <Stack screenOptions={screenOptions}>
       <Stack.Protected guard={shop !== null}>
-        <Stack.Screen name="(app)/index" />
+        <Stack.Screen name="(app)/(tabs)" />
         <Stack.Screen name="(app)/design-system" />
       </Stack.Protected>
       <Stack.Protected guard={shop === null}>

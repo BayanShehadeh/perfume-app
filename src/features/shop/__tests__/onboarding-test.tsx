@@ -101,7 +101,7 @@ describe('first launch', () => {
 });
 
 describe('next launches', () => {
-  test('opens Home directly when the shop exists', async () => {
+  test('opens Home directly when the shop exists, and every tab works', async () => {
     await openApp();
     await screen.findByText('Set up my shop');
     await act(async () => {
@@ -121,5 +121,15 @@ describe('next launches', () => {
 
     await waitFor(() => expect(screen.getByText('Saved shop')).toBeOnTheScreen());
     expect(screen.queryByText('Set up my shop')).not.toBeOnTheScreen();
+
+    for (const [tab, message] of [
+      ['Formulas', 'Your house and customer formulas will be here.'],
+      ['Sell', 'You will fill and sell bottles from here.'],
+      ['Customers', 'Your customers and their purchases will be here.'],
+      ['Inventory', 'Your materials, bottles and stock will be here.'],
+    ]) {
+      await fireEvent.press(screen.getByLabelText(new RegExp(`^${tab}`)));
+      expect(await screen.findByText(message)).toBeOnTheScreen();
+    }
   });
 });

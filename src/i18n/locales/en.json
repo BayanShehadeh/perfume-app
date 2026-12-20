@@ -61,6 +61,20 @@
       "sizeInvalid": "Enter a size above 0 and up to 500 ml."
     }
   },
+  "tabs": {
+    "home": "Home",
+    "formulas": "Formulas",
+    "sell": "Sell",
+    "customers": "Customers",
+    "inventory": "Inventory"
+  },
+  "comingSoon": {
+    "title": "Coming soon",
+    "formulas": "Your house and customer formulas will be here.",
+    "sell": "You will fill and sell bottles from here.",
+    "customers": "Your customers and their purchases will be here.",
+    "inventory": "Your materials, bottles and stock will be here."
+  },
   "home": {
     "margin": "Profit margin",
     "rounding": "Price rounding",

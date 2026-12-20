@@ -20,6 +20,9 @@ export type ScreenProps = {
   contentStyle?: StyleProp<ViewStyle>;
 };
 
+/** For screens inside the tabs: the tab bar already covers the bottom edge. */
+export const tabScreenEdges: Edge[] = ['top', 'left', 'right'];
+
 const DEFAULT_MAX_WIDTH = 720;
 
 /** Base page container: background, safe areas, padding and readable width. */
