@@ -11,12 +11,12 @@ import { SubmitButton } from '@/components/form/submit-button';
 import { useSave } from '@/components/form/use-save';
 import { Header, Screen, Text } from '@/components/ui';
 import { inventoryRepository } from '@/db/repositories';
+import { isWholeUnit } from '@/domain/units';
 import type { Material } from '@/db/schema';
 import { useCurrentShop } from '@/features/shop/use-shop';
 import { useTheme } from '@/theme';
 
 import {
-  isWholeUnit,
   materialSchema,
   newMaterialForm,
   toMaterialForm,

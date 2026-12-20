@@ -1,8 +1,9 @@
 import { z } from 'zod';
 
+import { between, optionalText, parsed } from '@/components/form/schema-helpers';
 import type { ErrorKey } from '@/components/form/use-field-error';
 import { formatDecimal, MICRO_DIGITS, MILLI_DIGITS, parseDecimal } from '@/domain/decimal';
-import { parseQuantity, type Unit } from '@/domain/units';
+import { isWholeUnit, parseQuantity, type Unit } from '@/domain/units';
 import type { Material, MaterialKind } from '@/db/schema';
 
 /** Far above any real shop, and low enough that every total stays an exact integer. */
@@ -10,28 +11,6 @@ const MAX_QUANTITY_MILLI = 1_000_000_000; // one million units
 const MAX_COST_MICROS = 1_000_000_000_000; // one million dollars
 const CENT_DIGITS = 2;
 const MICROS_PER_CENT = 10_000;
-
-export const isWholeUnit = (unit: Unit) => unit === 'drop' || unit === 'piece';
-
-/** A text input turned into a stored integer; `parse` returns null when it is invalid. */
-const parsed = <T>(message: ErrorKey, parse: (input: string) => T | null) =>
-  z.string().transform((input, ctx) => {
-    const value = parse(input);
-    if (value === null) {
-      ctx.addIssue({ code: 'custom', message });
-      return z.NEVER;
-    }
-    return value;
-  });
-
-const between = (value: number | null, min: number, max: number) =>
-  value !== null && value >= min && value <= max ? value : null;
-
-const optionalText = z
-  .string()
-  .trim()
-  .max(200, 'textTooLong' satisfies ErrorKey)
-  .transform((text) => text || null);
 
 export const materialSchema = z
   .object({
@@ -109,8 +88,8 @@ export const purchaseSchema = (unit: Unit) =>
       return cents === null ? null : cents * MICROS_PER_CENT;
     }),
     occurredAt: z.date(),
-    supplier: optionalText,
-    note: optionalText,
+    supplier: optionalText(),
+    note: optionalText(),
   });
 
 export type PurchaseForm = z.input<ReturnType<typeof purchaseSchema>>;
@@ -122,7 +101,7 @@ export type PurchaseValues = z.output<ReturnType<typeof purchaseSchema>>;
  */
 export const adjustmentSchema = (unit: Unit, onHandMilli: number) =>
   z
-    .object({ mode: z.enum(['count', 'waste']), amount: z.string(), note: optionalText })
+    .object({ mode: z.enum(['count', 'waste']), amount: z.string(), note: optionalText() })
     .transform(({ mode, amount, note }, ctx) => {
       const fail = (message: ErrorKey) => {
         ctx.addIssue({ code: 'custom', path: ['amount'], message });

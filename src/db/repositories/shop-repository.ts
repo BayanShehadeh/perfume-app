@@ -31,6 +31,11 @@ export function createShopRepository(db: AppDatabase) {
           .all(),
       ),
 
+    /** Sets the bottle whose cost and stock a size uses; null removes the link. */
+    linkBottle(sizeId: string, packagingMaterialId: string | null) {
+      db.update(bottleSizes).set({ packagingMaterialId }).where(eq(bottleSizes.id, sizeId)).run();
+    },
+
     /** Creates the shop with its bottle sizes; either everything is saved or nothing is. */
     setUp({ bottleVolumesMilli, ...shop }: SetUpShopInput): string {
       return db.transaction((tx) => {

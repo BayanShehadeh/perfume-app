@@ -1,4 +1,11 @@
-import { checkFormula, scaleFormula, type FormulaLine, type FormulaMaterial } from '../formula';
+import {
+  checkFormula,
+  compareFormulas,
+  formulaShares,
+  scaleFormula,
+  type FormulaLine,
+  type FormulaMaterial,
+} from '../formula';
 import { alcohol, amber, fixative, layali, musk, oud } from '@/test/layali';
 
 const quantities = (volumeMilli: number) =>
@@ -152,5 +159,55 @@ describe('checkFormula', () => {
       totalBp: null,
       issues: [{ type: 'referenceVolume' }],
     });
+  });
+});
+
+test('formulaShares gives every line as a part of the bottle, whatever its unit', () => {
+  expect(formulaShares(layali).map((line) => [line.material.id, line.shareBp])).toEqual([
+    ['oud', 2_000],
+    ['musk', 1_000],
+    ['alcohol', 6_400],
+    ['fixative', 400],
+    ['amber', 200],
+  ]);
+});
+
+describe('compareFormulas', () => {
+  const changes = (version: typeof layali) =>
+    compareFormulas(layali, version).map(({ material, fromBp, toBp }) => [
+      material.id,
+      fromBp,
+      toBp,
+    ]);
+
+  test('the same recipe in other units and for another volume has no changes', () => {
+    const version = {
+      referenceVolumeMilli: 100_000,
+      lines: layali.lines.map((line) =>
+        line.material === oud
+          ? { material: oud, mode: 'amount' as const, value: 20_000 }
+          : line.mode === 'amount'
+            ? { ...line, value: line.value * 2 }
+            : line,
+      ),
+    };
+    expect(changes(version)).toEqual([]);
+  });
+
+  test('finds changed, added and removed materials', () => {
+    const iris = { ...musk, id: 'iris' };
+    const version = {
+      ...layali,
+      lines: [
+        { material: oud, mode: 'percent' as const, value: 2_500 },
+        { material: iris, mode: 'percent' as const, value: 500 },
+        ...layali.lines.filter((line) => line.material !== oud && line.material !== musk),
+      ],
+    };
+    expect(changes(version)).toEqual([
+      ['oud', 2_000, 2_500],
+      ['iris', null, 500],
+      ['musk', 1_000, null],
+    ]);
   });
 });

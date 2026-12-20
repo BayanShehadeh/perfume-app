@@ -1,5 +1,6 @@
 import { z } from 'zod';
 
+import { parsed } from '@/components/form/schema-helpers';
 import { BASIS_POINT_DIGITS, MILLI_DIGITS, parseDecimal } from '@/domain/decimal';
 
 const MAX_MARGIN_BP = 100_000; // 1000%
@@ -14,19 +15,18 @@ export function parseBottleSize(input: string): number | null {
   return volume !== null && volume > 0 && volume <= MAX_VOLUME_MILLI ? volume : null;
 }
 
+/** Reads a typed profit margin as basis points; null when it is not between 0 and 1000%. */
+export function parseMargin(input: string): number | null {
+  const margin = parseDecimal(input, BASIS_POINT_DIGITS);
+  return margin !== null && margin <= MAX_MARGIN_BP ? margin : null;
+}
+
 /** Error messages are keys under `errors` in the translation file. */
 export const shopSetupSchema = z.object({
   name: z.string().trim().min(1, 'nameRequired').max(60, 'nameTooLong'),
   /** Temporary file returned by the image picker. */
   logo: z.string().nullable(),
-  margin: z.string().transform((input, ctx) => {
-    const margin = parseDecimal(input, BASIS_POINT_DIGITS);
-    if (margin === null || margin > MAX_MARGIN_BP) {
-      ctx.addIssue({ code: 'custom', message: 'marginInvalid' });
-      return z.NEVER;
-    }
-    return margin;
-  }),
+  margin: parsed('marginInvalid', parseMargin),
   roundingStepCents: z.literal(roundingSteps),
   roundingMode: z.enum(['up', 'nearest']),
   bottleVolumesMilli: z.array(z.number().int().positive()).min(1, 'sizesRequired'),

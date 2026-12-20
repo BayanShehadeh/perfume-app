@@ -4,9 +4,9 @@ import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
 
 import { Button, Card, Screen, tabScreenEdges, Text } from '@/components/ui';
-import { getLogoUri } from '@/features/shop/logo-storage';
 import { useBottleSizes, useCurrentShop } from '@/features/shop/use-shop';
 import { formatCents, formatMl, formatPercent } from '@/lib/format';
+import { getImageUri } from '@/lib/image-storage';
 import { useTheme } from '@/theme';
 
 /** Temporary home showing what setup saved. The real dashboard (S06) comes in M6. */
@@ -25,7 +25,7 @@ export function HomeScreen() {
       <View style={{ gap: theme.spacing.lg }}>
         {shop.logoUri && (
           <Image
-            source={{ uri: getLogoUri(shop.logoUri) }}
+            source={{ uri: getImageUri(shop.logoUri) }}
             accessibilityLabel={t('shopSetup.profile.logo')}
             style={[styles.logo, { borderRadius: theme.radii.lg }]}
           />

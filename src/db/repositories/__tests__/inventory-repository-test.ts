@@ -93,6 +93,47 @@ describe('inventory repository', () => {
     ).toEqual(['adjustment', 'purchase', 'waste']);
   });
 
+  test('a cancelled purchase stays in the history but leaves the stock and the cost', () => {
+    const { shopId, repository, get, purchase } = setup();
+    const id = repository.createMaterial(shopId, { ...oud, defaultUnitCostMicros: 9_000_000 });
+    const history = () => repository.movements(id).run();
+    purchase(id, 100_000, 200_000_000);
+    const good = history()[0].id;
+    purchase(id, 100_000, 999_000_000);
+    const wrong = history().find((movement) => movement.id !== good)!.id;
+
+    repository.cancelPurchase(wrong);
+
+    expect(get(id)).toMatchObject({ onHandMilli: 100_000, unitCostMicros: 2_000_000 });
+    expect(history()).toHaveLength(3);
+    expect(history().find((movement) => movement.type === 'void')).toMatchObject({
+      quantityMilli: -100_000,
+      totalCostMicros: -999_000_000,
+      reversesMovementId: wrong,
+    });
+
+    // Without any purchase left, the manual cost is used again.
+    repository.cancelPurchase(good);
+    expect(get(id)).toMatchObject({ onHandMilli: 0, unitCostMicros: 9_000_000 });
+  });
+
+  test('only a purchase can be cancelled, and only once', () => {
+    const { shopId, repository, get, purchase } = setup();
+    const id = repository.createMaterial(shopId, oud);
+    purchase(id, 100_000, 0);
+    const [bought] = repository.movements(id).run();
+    repository.cancelPurchase(bought.id);
+    const reversal = repository
+      .movements(id)
+      .run()
+      .find((movement) => movement.type === 'void')!;
+
+    expect(() => repository.cancelPurchase(bought.id)).toThrow();
+    expect(() => repository.cancelPurchase(reversal.id)).toThrow('Only a purchase');
+    expect(() => repository.cancelPurchase('missing')).toThrow('Only a purchase');
+    expect(get(id)?.onHandMilli).toBe(0);
+  });
+
   test('refuses movements that change nothing', () => {
     const { shopId, repository, purchase } = setup();
     const id = repository.createMaterial(shopId, oud);

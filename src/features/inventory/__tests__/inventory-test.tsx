@@ -143,3 +143,45 @@ test('separates packaging, and filters low and archived items', async () => {
   );
   await waitFor(() => expect(screen.getByText('1 piece')).toBeOnTheScreen());
 });
+
+test('cancels a wrong purchase and links a bottle to its size', async () => {
+  const shopId = shopRepository.currentShop().run()!.id;
+  const id = inventoryRepository.createMaterial(shopId, {
+    name: 'Round bottle',
+    kind: 'packaging',
+    unit: 'piece',
+    dropsPerMl: 20,
+    densityGPerMlMilli: 1_000,
+    lowStockThresholdMilli: 0,
+    defaultUnitCostMicros: null,
+  });
+  inventoryRepository.recordPurchase({
+    materialId: id,
+    quantityMilli: 10_000,
+    totalCostMicros: 15_000_000,
+    supplier: null,
+    note: null,
+    occurredAt: new Date(),
+  });
+
+  await renderRouter('src/app', { initialUrl: `/material/${id}` });
+  expect(await screen.findByText('$1.50 per piece')).toBeOnTheScreen();
+
+  const alert = jest.spyOn(Alert, 'alert').mockImplementation(() => {});
+  alert.mockClear();
+  await press('Cancel purchase');
+  expect(screen.getByText('10 pieces')).toBeOnTheScreen();
+  await act(async () => alert.mock.calls[0][2]?.[1].onPress?.());
+
+  expect(await screen.findByText('Purchase cancelled')).toBeOnTheScreen();
+  expect(screen.getByText('Cancelled')).toBeOnTheScreen();
+  expect(screen.getByText('Cost unknown')).toBeOnTheScreen();
+  expect(screen.queryByRole('button', { name: 'Cancel purchase' })).not.toBeOnTheScreen();
+
+  const linked = () => shopRepository.bottleSizes(shopId).run()[0].packagingMaterialId;
+  await fireEvent.press(screen.getByRole('checkbox', { name: '50 ml' }));
+  expect(linked()).toBe(id);
+  expect(await screen.findByRole('checkbox', { name: '50 ml', checked: true })).toBeOnTheScreen();
+  await fireEvent.press(screen.getByRole('checkbox', { name: '50 ml' }));
+  expect(linked()).toBeNull();
+});

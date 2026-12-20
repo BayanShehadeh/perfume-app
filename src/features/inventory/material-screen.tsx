@@ -3,10 +3,11 @@ import { Package, Pencil } from 'lucide-react-native';
 import { useTranslation } from 'react-i18next';
 import { Alert, StyleSheet, View } from 'react-native';
 
-import { Button, Card, EmptyState, Header, IconButton, Screen, Text } from '@/components/ui';
-import { inventoryRepository, type MaterialWithStock } from '@/db/repositories';
+import { Button, Card, Chip, EmptyState, Header, IconButton, Screen, Text } from '@/components/ui';
+import { inventoryRepository, shopRepository, type MaterialWithStock } from '@/db/repositories';
 import type { StockMovement } from '@/db/schema';
-import { formatDate, formatMicros } from '@/lib/format';
+import { useBottleSizes } from '@/features/shop/use-shop';
+import { formatDate, formatMicros, formatMl } from '@/lib/format';
 import { useFormatQuantity } from '@/lib/use-format-quantity';
 import { useTheme } from '@/theme';
 
@@ -102,6 +103,10 @@ function MaterialDetails({ material }: { material: MaterialWithStock }) {
           </View>
         </Card>
 
+        {material.kind === 'packaging' && !material.archivedAt && (
+          <BottleSizes material={material} />
+        )}
+
         {material.archivedAt ? (
           <Button
             title={t('material.restore')}
@@ -152,10 +157,40 @@ function Fact({ label, value, hint }: { label: string; value: string; hint?: str
   );
 }
 
+/** Links a bottle to the sizes it is used for, so its cost enters their price. */
+function BottleSizes({ material }: { material: MaterialWithStock }) {
+  const theme = useTheme();
+  const { t } = useTranslation();
+  const sizes = useBottleSizes(material.shopId);
+
+  return (
+    <View style={{ gap: theme.spacing.xs }}>
+      <Text variant="h2">{t('material.sizes')}</Text>
+      <Text variant="small" color="textMuted">
+        {t('material.sizesHint')}
+      </Text>
+      <View style={[styles.sizes, { gap: theme.spacing.xs }]}>
+        {sizes.map((size) => {
+          const selected = size.packagingMaterialId === material.id;
+          return (
+            <Chip
+              key={size.id}
+              label={formatMl(size.volumeMlMilli)}
+              selected={selected}
+              onPress={() => shopRepository.linkBottle(size.id, selected ? null : material.id)}
+            />
+          );
+        })}
+      </View>
+    </View>
+  );
+}
+
 function History({ material }: { material: MaterialWithStock }) {
   const theme = useTheme();
   const { t } = useTranslation();
   const movements = useMovements(material.id);
+  const cancelledIds = new Set(movements.map((movement) => movement.reversesMovementId));
 
   return (
     <View style={{ gap: theme.spacing.sm }}>
@@ -164,16 +199,25 @@ function History({ material }: { material: MaterialWithStock }) {
         <Text color="textMuted">{t('material.noHistory')}</Text>
       ) : (
         movements.map((movement) => (
-          <MovementRow key={movement.id} movement={movement} unit={material.unit} />
+          <MovementRow
+            key={movement.id}
+            movement={movement}
+            unit={material.unit}
+            cancelled={cancelledIds.has(movement.id)}
+          />
         ))
       )}
     </View>
   );
 }
 
-type MovementRowProps = { movement: StockMovement; unit: MaterialWithStock['unit'] };
+type MovementRowProps = {
+  movement: StockMovement;
+  unit: MaterialWithStock['unit'];
+  cancelled: boolean;
+};
 
-function MovementRow({ movement, unit }: MovementRowProps) {
+function MovementRow({ movement, unit, cancelled }: MovementRowProps) {
   const theme = useTheme();
   const { t } = useTranslation();
   const formatQuantity = useFormatQuantity();
@@ -184,36 +228,68 @@ function MovementRow({ movement, unit }: MovementRowProps) {
     totalCostMicros !== null && formatMicros(totalCostMicros),
     movement.supplier,
   ].filter(Boolean);
+  const name = movement.reversesMovementId
+    ? t('movements.purchaseCancelled')
+    : t(`movements.${movement.type}`);
+
+  const confirmCancel = () =>
+    Alert.alert(t('material.cancelTitle'), t('material.cancelBody'), [
+      { text: t('material.keepPurchase'), style: 'cancel' },
+      {
+        text: t('material.cancelPurchase'),
+        style: 'destructive',
+        onPress: () => inventoryRepository.cancelPurchase(movement.id),
+      },
+    ]);
 
   return (
     <View
-      accessible
-      style={[
-        styles.movement,
-        {
-          gap: theme.spacing.sm,
-          paddingBottom: theme.spacing.sm,
-          borderBottomColor: theme.colors.border,
-        },
-      ]}
+      style={{
+        gap: theme.spacing.xs,
+        paddingBottom: theme.spacing.sm,
+        borderBottomWidth: 1,
+        borderBottomColor: theme.colors.border,
+      }}
     >
-      <View style={styles.movementMain}>
-        <Text variant="bodyStrong">{t(`movements.${movement.type}`)}</Text>
-        <Text variant="small" color="textMuted" tabular>
-          {details.join(' · ')}
+      <View accessible style={[styles.movement, { gap: theme.spacing.sm }]}>
+        <View style={styles.movementMain}>
+          <Text variant="bodyStrong">{name}</Text>
+          <Text variant="small" color="textMuted" tabular>
+            {details.join(' · ')}
+          </Text>
+          {movement.note && <Text variant="small">{movement.note}</Text>}
+          {cancelled && (
+            <Text variant="small" color="danger">
+              {t('material.cancelled')}
+            </Text>
+          )}
+        </View>
+        <Text
+          variant="bodyStrong"
+          color={cancelled ? 'textMuted' : quantityMilli > 0 ? 'success' : 'text'}
+          style={cancelled && styles.cancelled}
+          tabular
+        >
+          {quantityMilli > 0 && '+'}
+          {formatQuantity(quantityMilli, unit)}
         </Text>
-        {movement.note && <Text variant="small">{movement.note}</Text>}
       </View>
-      <Text variant="bodyStrong" color={quantityMilli > 0 ? 'success' : 'text'} tabular>
-        {quantityMilli > 0 && '+'}
-        {formatQuantity(quantityMilli, unit)}
-      </Text>
+      {movement.type === 'purchase' && !cancelled && (
+        <Button
+          title={t('material.cancelPurchase')}
+          variant="ghost"
+          size="sm"
+          onPress={confirmCancel}
+        />
+      )}
     </View>
   );
 }
 
 const styles = StyleSheet.create({
   grow: { flexGrow: 1 },
-  movement: { flexDirection: 'row', alignItems: 'center', borderBottomWidth: 1 },
+  sizes: { flexDirection: 'row', flexWrap: 'wrap' },
+  movement: { flexDirection: 'row', alignItems: 'center' },
   movementMain: { flex: 1 },
+  cancelled: { textDecorationLine: 'line-through' },
 });

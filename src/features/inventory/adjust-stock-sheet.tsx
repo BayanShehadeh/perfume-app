@@ -9,15 +9,11 @@ import { SubmitButton } from '@/components/form/submit-button';
 import { useSave } from '@/components/form/use-save';
 import { SegmentedControl, Text } from '@/components/ui';
 import { inventoryRepository, type MaterialWithStock } from '@/db/repositories';
+import { isWholeUnit } from '@/domain/units';
 import { useFormatQuantity } from '@/lib/use-format-quantity';
 import { useTheme } from '@/theme';
 
-import {
-  adjustmentSchema,
-  isWholeUnit,
-  type AdjustmentForm,
-  type AdjustmentValues,
-} from './schemas';
+import { adjustmentSchema, type AdjustmentForm, type AdjustmentValues } from './schemas';
 import { useMaterial } from './use-inventory';
 
 /** Stock adjustment bottom sheet — SPEC §6.4. */

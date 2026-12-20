@@ -34,6 +34,50 @@ function share({ material, mode, value }: FormulaLine, referenceVolumeMilli: num
     : multiply(toMl(value, material), ratio(1, referenceVolumeMilli));
 }
 
+/** Each line with its share of the bottle in basis points, for display. Expects a valid formula. */
+export function formulaShares<M extends FormulaMaterial>({
+  referenceVolumeMilli,
+  lines,
+}: Formula<M>) {
+  return lines.map((line) => ({
+    ...line,
+    shareBp: roundTo(multiply(share(line, referenceVolumeMilli), ratio(FULL_BP))),
+  }));
+}
+
+export type FormulaChange<M extends FormulaMaterial = FormulaMaterial> = {
+  material: M;
+  /** Null when the material was added. */
+  fromBp: number | null;
+  /** Null when the material was removed. */
+  toBp: number | null;
+};
+
+/**
+ * What a customer's version changed. Shares are compared, so the same recipe written
+ * in other units or for another reference volume has no changes.
+ */
+export function compareFormulas<M extends FormulaMaterial>(
+  original: Formula<M>,
+  version: Formula<M>,
+): FormulaChange<M>[] {
+  const before = formulaShares(original);
+  const after = formulaShares(version);
+  const shareOf = (lines: typeof before, id: string) =>
+    lines.find((line) => line.material.id === id)?.shareBp ?? null;
+
+  return [
+    ...after.map(({ material, shareBp }) => ({
+      material,
+      fromBp: shareOf(before, material.id),
+      toBp: shareBp,
+    })),
+    ...before
+      .filter(({ material }) => shareOf(after, material.id) === null)
+      .map(({ material, shareBp }) => ({ material, fromBp: shareBp, toBp: null })),
+  ].filter(({ fromBp, toBp }) => fromBp !== toBp);
+}
+
 /** Amount of every material for a bottle of `volumeMilli` — SPEC §5.4. Expects a valid formula. */
 export function scaleFormula<M extends FormulaMaterial>(
   { referenceVolumeMilli, lines }: Formula<M>,

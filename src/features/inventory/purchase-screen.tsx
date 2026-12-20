@@ -11,9 +11,10 @@ import { SubmitButton } from '@/components/form/submit-button';
 import { useSave } from '@/components/form/use-save';
 import { Header, Screen, Text } from '@/components/ui';
 import { inventoryRepository, type MaterialWithStock } from '@/db/repositories';
+import { isWholeUnit } from '@/domain/units';
 import { useTheme } from '@/theme';
 
-import { isWholeUnit, purchaseSchema, type PurchaseForm, type PurchaseValues } from './schemas';
+import { purchaseSchema, type PurchaseForm, type PurchaseValues } from './schemas';
 import { useMaterial } from './use-inventory';
 
 /** S20 — SPEC §6.3. */

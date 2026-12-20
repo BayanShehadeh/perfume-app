@@ -6,6 +6,8 @@ import * as SplashScreen from 'expo-splash-screen';
 import { StatusBar } from 'expo-status-bar';
 import { useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
+import { StyleSheet } from 'react-native';
+import { GestureHandlerRootView } from 'react-native-gesture-handler';
 
 import { ErrorState, Screen } from '@/components/ui';
 import { useDatabase } from '@/db/use-database';
@@ -30,10 +32,10 @@ export default function RootLayout() {
   if ((!fontsLoaded && !fontError) || status === 'loading') return null;
 
   return (
-    <>
+    <GestureHandlerRootView style={styles.root}>
       <StatusBar style="dark" />
       {status === 'ready' ? <RootNavigator onRetry={retry} /> : <StartupError onRetry={retry} />}
-    </>
+    </GestureHandlerRootView>
   );
 }
 
@@ -85,3 +87,7 @@ function StartupError({ onRetry }: { onRetry: () => void }) {
     </Screen>
   );
 }
+
+const styles = StyleSheet.create({
+  root: { flex: 1 },
+});

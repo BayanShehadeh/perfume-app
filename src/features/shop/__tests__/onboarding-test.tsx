@@ -123,7 +123,7 @@ describe('next launches', () => {
     expect(screen.queryByText('Set up my shop')).not.toBeOnTheScreen();
 
     for (const [tab, message] of [
-      ['Formulas', 'Your house and customer formulas will be here.'],
+      ['Formulas', 'No house formulas yet'],
       ['Sell', 'You will fill and sell bottles from here.'],
       ['Customers', 'Your customers and their purchases will be here.'],
       ['Inventory', 'No materials yet'],

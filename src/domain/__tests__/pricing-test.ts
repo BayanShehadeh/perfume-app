@@ -1,5 +1,12 @@
 import { scaleFormula } from '../formula';
-import { averageUnitCost, bottleCost, lineCost, priceFromCost, profit } from '../pricing';
+import {
+  averageUnitCost,
+  bottleCost,
+  lineCost,
+  priceFromCost,
+  profit,
+  quoteBottle,
+} from '../pricing';
 import { fixative, layali } from '@/test/layali';
 
 const shop = { marginBp: 10_000, stepCents: 50, mode: 'up' } as const;
@@ -127,5 +134,29 @@ describe('profit', () => {
 
   test('is unknown when the cost is unknown', () => {
     expect(profit(1_400, null)).toBeNull();
+  });
+});
+
+describe('quoteBottle', () => {
+  test('gives quantities, cost, price and profit together — SPEC §5.8', () => {
+    expect(
+      quoteBottle({
+        formula: layali,
+        volumeMilli: 100_000,
+        packagingCostMicros: 1_500_000,
+        rule: shop,
+      }),
+    ).toMatchObject({
+      lines: scaleFormula(layali, 100_000),
+      totalCostMicros: 54_780_000,
+      priceCents: 11_000,
+      profitMicros: 55_220_000,
+    });
+  });
+
+  test('has no price or profit when the bottle has no known cost', () => {
+    expect(
+      quoteBottle({ formula: layali, volumeMilli: 12_000, packagingCostMicros: null, rule: shop }),
+    ).toMatchObject({ totalCostMicros: null, priceCents: null, profitMicros: null });
   });
 });

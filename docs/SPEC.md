@@ -159,6 +159,7 @@ Oud 2.4 مل · Musk 1.2 مل · Alcohol 7.68 ← **7.7** مل · Fixative 0.48 
 - هذا السجل التراكمي (ledger) يعطي تاريخاً كاملاً لكل مادة، ويجعل إضافة المزامنة لاحقاً آمنة: جهازان يبيعان بدون إنترنت، وعند المزامنة يُجمع كل شيء بشكل صحيح.
 - البيع ينشئ حركة سالبة لكل مادة، و`-1` للزجاجة.
 - **مسموح** أن يصبح الرصيد سالباً، مع تحذير واضح، لأن صاحب المحل قد يملك المادة فعلاً ولم يسجلها بعد.
+- **إلغاء الشراء الخاطئ**: تبقى الحركة الأصلية في السجل، وتُضاف حركة `void` بنفس الكمية والتكلفة بالسالب، فيخرج الشراء من الرصيد ومن متوسط التكلفة معاً. لا يُلغى الشراء مرتين.
 - تنبيه النفاد يظهر عندما `onHand ≤ lowStockThreshold`.
 
 ### 5.10 قواعد الثبات
@@ -191,9 +192,9 @@ Oud 2.4 مل · Musk 1.2 مل · Alcohol 7.68 ← **7.7** مل · Fixative 0.48 
 | # | الشاشة | المحتوى والإجراءات |
 |---|---|---|
 | S06 | **Home** | مبيعات اليوم والشهر (العدد، الإيراد، الربح) · تنبيهات النفاد · آخر 5 مبيعات · إجراءات سريعة · تذكير لطيف إذا مرّ أكثر من 7 أيام على آخر نسخة احتياطية |
-| S07 | **Formulas** | تبويبان: House / Custom · بحث بالاسم أو المادة أو الزبون · بطاقة لكل تركيبة: الاسم، أهم 3 مواد، الزبون إن وجد |
-| S08 | **Formula detail** | اختيار الحجم ← الكميات والتكلفة والسعر تتحدث فوراً · السطور · النسخ المخصصة للزبائن (للتركيبة الجاهزة) أو الفروقات عن الأصل (للمخصصة) · الإجراءات: Sell · Customize for customer · Duplicate · Edit · Archive |
-| S09 | **Formula editor** | الاسم، النوع، الزبون، الحجم المرجعي · السطور: المادة، الطريقة (%/كمية)، القيمة · إعادة الترتيب بالسحب · شريط المجموع الحي · ملاحظات · نسبة ربح مخصصة (اختيارية) |
+| S07 | **Formulas** | تبويبان: House / Custom · بحث بالاسم أو المادة أو الزبون · بطاقة لكل تركيبة: الصورة، الاسم، أعلى 3 مواد حصةً (بدون الكحول لأنه في كل تركيبة تقريباً)، الزبون إن وجد · فلتر Archived |
+| S08 | **Formula detail** | اختيار الحجم ← الكميات والتكلفة والسعر تتحدث فوراً · السطور · النسخ المخصصة للزبائن (للتركيبة الجاهزة) أو الفروقات عن الأصل (للمخصصة، وتُقارن الحصص لا الوحدات) · صورة التركيبة · الإجراءات: Sell · Customize for customer · Duplicate · Edit · Archive |
+| S09 | **Formula editor** | الاسم، النوع، الزبون (مع إضافة زبون بالاسم فقط)، صورة (اختيارية)، الحجم المرجعي · السطور: المادة، الطريقة (%/كمية)، القيمة · إعادة الترتيب بالسحب · شريط المجموع الحي · ملاحظات · نسبة ربح مخصصة (اختيارية) |
 | S10 | **New sale** | ① الزبون (اختياري، والافتراضي Walk-in) ② التركيبة (تركيبات الزبون تظهر أولاً) ③ الحجم ④ **قائمة التعبئة**: خط كبير وخانة تأشير لكل سطر أثناء الصب ⑤ التكلفة والربح والسعر (قابل للتعديل) ← Confirm |
 | S11 | **Receipt** | تأكيد النجاح بحركة · معاينة الإيصال · Share (صورة) · Send WhatsApp (نص) · New sale |
 | S12 | **Sales** | السجل مع فلتر الفترة والبحث بالزبون أو التركيبة |
@@ -202,14 +203,14 @@ Oud 2.4 مل · Musk 1.2 مل · Alcohol 7.68 ← **7.7** مل · Fixative 0.48 
 | S15 | **Customer detail** | زر واتساب · تركيباته · سجل مشترياته مع **Repeat** لكل عملية · ملاحظات |
 | S16 | **Customer form** | الاسم، الهاتف (مع رمز الدولة)، ملاحظات |
 | S17 | **Inventory** | تبويبان: Materials / Packaging · فلتر Low stock · الرصيد بلون حالته |
-| S18 | **Material detail** | الرصيد، متوسط التكلفة، الحد الأدنى · سجل الحركات · مستخدمة في N تركيبة · Record purchase · Adjust stock |
+| S18 | **Material detail** | الرصيد، متوسط التكلفة، الحد الأدنى · سجل الحركات · مستخدمة في N تركيبة · Record purchase · Adjust stock · Cancel purchase لأي شراء · للزجاجات: الأحجام التي تُستخدم لها |
 | S19 | **Material form** | الاسم، النوع، الوحدة، قطرات لكل مل، الكثافة، الحد الأدنى، التكلفة اليدوية |
 | S20 | **Record purchase** | الكمية، التكلفة الإجمالية، المورّد، التاريخ، ملاحظة |
 | S21 | **Reports** | الفترة: Today / 7d / 30d / This month / Custom · الإيراد، التكلفة، الربح، عدد المبيعات · رسم بياني يومي · أكثر التركيبات مبيعاً · أكثر المواد استهلاكاً |
 | S22 | **Settings** | ملف المحل والشعار · التسعير · أحجام العبوات وربطها بالزجاجات · القيم الافتراضية للوحدات · **Backup & restore** · مسح البيانات التجريبية · الإصدار |
 
 ### 6.3.1 النسخ الاحتياطي (داخل Settings)
-- **Export backup**: ملف واحد `tarkeeb-backup-YYYY-MM-DD.json` يضم كل الجداول ورقم إصدار المخطط، ويُشارك عبر قائمة المشاركة (واتساب، Drive، البريد). الشعار يُضمَّن داخل الملف.
+- **Export backup**: ملف واحد `tarkeeb-backup-YYYY-MM-DD.json` يضم كل الجداول ورقم إصدار المخطط، ويُشارك عبر قائمة المشاركة (واتساب، Drive، البريد). الشعار وصور التركيبات تُضمَّن داخل الملف.
 - **Restore**: اختيار ملف ← التحقق منه (Zod + رقم الإصدار) ← معاينة: «12 formulas, 30 materials, 210 sales» ← تأكيد صريح بأن البيانات الحالية ستُستبدل ← الاستعادة داخل transaction واحدة، فإما تنجح كلها أو لا يتغير شيء.
 - يُحفظ تاريخ آخر نسخة احتياطية ويظهر في Settings و Home.
 
@@ -337,7 +338,8 @@ Material picker · Customer picker · Formula picker · Size picker · Stock adj
 | اللوحات السفلية | `formSheet` من Expo Router | لوحة النظام الأصلية، بدون مكتبة إضافية |
 | اختيار التاريخ | @react-native-community/datetimepicker | |
 | القوائم | FlashList | |
-| الصور | expo-image + expo-image-picker | |
+| الصور | expo-image + expo-image-picker + expo-image-manipulator | |
+| السحب والإفلات | react-native-sortables + expo-haptics | ترتيب مواد التركيبة |
 | الإيصال | react-native-view-shot + expo-sharing | |
 | الرسوم البيانية | react-native-svg (رسم مخصص) | |
 | مراقبة الأعطال | Sentry | |
@@ -390,13 +392,14 @@ materials        name, kind('oil'|'alcohol'|'fixative'|'other'|'packaging'),
                  low_stock_threshold_milli, default_unit_cost_micros?, archived_at?
 bottle_sizes     volume_ml_milli, packaging_material_id?, sort_order, archived_at?
 formulas         name, type('house'|'custom'), customer_id?, parent_formula_id?,
-                 reference_volume_ml_milli, margin_bp_override?, notes?, archived_at?
+                 reference_volume_ml_milli, margin_bp_override?, image_uri?, notes?, archived_at?
 formula_lines    formula_id, material_id, mode('percent'|'amount'),
                  value (bp للنسبة أو milli-units للكمية), sort_order
 customers        name, phone_e164?, notes?, archived_at?
 stock_movements  material_id, type('purchase'|'sale'|'adjustment'|'waste'|'void'),
-                 quantity_milli (موجب أو سالب), total_cost_micros? (للشراء),
-                 supplier?, sale_id?, note?, occurred_at
+                 quantity_milli (موجب أو سالب), total_cost_micros? (للشراء،
+                 وسالبة عند إلغائه), supplier?, sale_id?,
+                 reverses_movement_id? (الشراء الملغى), note?, occurred_at
 sales            code, customer_id?, formula_id, formula_name_snapshot,
                  volume_ml_milli, materials_cost_micros?, packaging_cost_micros?,
                  margin_bp, computed_price_cents?, final_price_cents,
@@ -406,7 +409,7 @@ sale_lines       sale_id, material_id, material_name_snapshot, unit,
 ```
 - حقول التكلفة والسعر المحسوب في `sales` و `sale_lines` تكون فارغة عندما تكون تكلفة مادة غير معروفة (قسم 5.6).
 - جدول `shops` لا يحتوي `shop_id`، لأن `id` هو معرّف المحل نفسه.
-- `logo_uri` مسار نسبي داخل مجلد مستندات التطبيق، لأن المسار الكامل قد يتغير بعد تحديث التطبيق.
+- `logo_uri` و `image_uri` مساران نسبيان داخل مجلد مستندات التطبيق، لأن المسار الكامل قد يتغير بعد تحديث التطبيق. تُصغَّر الصور إلى 1024 بكسل عند الحفظ، ولكل تركيبة ملفها الخاص حتى عند النسخ.
 
 ### 8.5 بنية المجلدات
 ```
@@ -414,7 +417,7 @@ src/
   app/                        # مسارات Expo Router فقط (ملفات رفيعة) — المكان الافتراضي في SDK 58
     (onboarding)/ welcome, shop-setup
     (app)/(tabs)/ index, formulas, sell, customers, inventory
-    (app)/ formula/[id], formula/edit, sale/[id], customer/[id],
+    (app)/ formula/[id], formula/form, sale/[id], customer/[id],
            material/[id], material/form, material/purchase,
            material/adjust, reports, settings
   domain/                     # منطق نقي بدون React، مع __tests__

@@ -1,4 +1,4 @@
-import type { FormulaMaterial, ScaledLine } from './formula';
+import { scaleFormula, type Formula, type FormulaMaterial, type ScaledLine } from './formula';
 import { multiply, ratio, roundTo, type RoundingMode } from './ratio';
 
 const MICROS_PER_CENT = 10_000;
@@ -28,6 +28,8 @@ export function lineCost(quantityMilli: number, unitCostMicros: number | null): 
   return roundTo(multiply(ratio(quantityMilli, 1000), ratio(unitCostMicros)));
 }
 
+export type PricedMaterial = FormulaMaterial & { unitCostMicros: number | null };
+
 export type BottleCost = {
   materialsCostMicros: number | null;
   packagingCostMicros: number | null;
@@ -45,7 +47,7 @@ const sumKnown = (values: (number | null)[]): number | null =>
  * and null when it has one whose cost is unknown.
  */
 export function bottleCost(
-  lines: ScaledLine<FormulaMaterial & { unitCostMicros: number | null }>[],
+  lines: ScaledLine<PricedMaterial>[],
   packagingCostMicros: number | null,
 ): BottleCost {
   const materialsCostMicros = sumKnown(
@@ -69,3 +71,30 @@ export function priceFromCost(costMicros: number, { marginBp, stepCents, mode }:
 /** Profit in micro-dollars; null when the cost is unknown. */
 export const profit = (finalPriceCents: number, costMicros: number | null): number | null =>
   costMicros === null ? null : finalPriceCents * MICROS_PER_CENT - costMicros;
+
+export type BottleQuoteInput<M extends PricedMaterial> = {
+  formula: Formula<M>;
+  volumeMilli: number;
+  /** See `bottleCost`. */
+  packagingCostMicros: number | null;
+  rule: PriceRule;
+};
+
+/** Everything shown for a formula at one bottle size. Price and profit are null without a cost. */
+export function quoteBottle<M extends PricedMaterial>({
+  formula,
+  volumeMilli,
+  packagingCostMicros,
+  rule,
+}: BottleQuoteInput<M>) {
+  const lines = scaleFormula(formula, volumeMilli);
+  const cost = bottleCost(lines, packagingCostMicros);
+  const priceCents =
+    cost.totalCostMicros === null ? null : priceFromCost(cost.totalCostMicros, rule).finalCents;
+  return {
+    lines,
+    ...cost,
+    priceCents,
+    profitMicros: priceCents === null ? null : profit(priceCents, cost.totalCostMicros),
+  };
+}

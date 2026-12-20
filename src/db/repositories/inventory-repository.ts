@@ -49,7 +49,8 @@ export function createInventoryRepository(db: AppDatabase) {
       .select({
         material: materials,
         onHandMilli: sql<number>`coalesce(sum(${stockMovements.quantityMilli}), 0)`,
-        purchasedMilli: sql<number>`coalesce(sum(case when ${stockMovements.type} = 'purchase' then ${stockMovements.quantityMilli} end), 0)`,
+        // Only purchases and their cancellations have a cost, so a cancelled one adds up to nothing.
+        purchasedMilli: sql<number>`coalesce(sum(case when ${stockMovements.totalCostMicros} is not null then ${stockMovements.quantityMilli} end), 0)`,
         purchasedMicros: sql<number>`coalesce(sum(${stockMovements.totalCostMicros}), 0)`,
       })
       .from(materials)
@@ -173,6 +174,32 @@ export function createInventoryRepository(db: AppDatabase) {
       db.insert(stockMovements)
         .values({ id: uuid(), shopId, type: 'purchase', ...input })
         .run();
+    },
+
+    /** Keeps the purchase in the history and adds the movement that undoes it. */
+    cancelPurchase(movementId: string) {
+      db.transaction((tx) => {
+        const purchase = tx
+          .select()
+          .from(stockMovements)
+          .where(eq(stockMovements.id, movementId))
+          .get();
+        if (purchase?.type !== 'purchase' || purchase.totalCostMicros === null) {
+          throw new Error('Only a purchase can be cancelled');
+        }
+        tx.insert(stockMovements)
+          .values({
+            id: uuid(),
+            shopId: purchase.shopId,
+            materialId: purchase.materialId,
+            type: 'void',
+            quantityMilli: -purchase.quantityMilli,
+            totalCostMicros: -purchase.totalCostMicros,
+            reversesMovementId: purchase.id,
+            occurredAt: new Date(),
+          })
+          .run();
+      });
     },
 
     adjustStock(input: AdjustmentInput) {

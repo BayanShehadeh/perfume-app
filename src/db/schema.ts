@@ -103,6 +103,8 @@ export const formulas = sqliteTable(
     parentFormulaId: text('parent_formula_id').references((): AnySQLiteColumn => formulas.id),
     referenceVolumeMlMilli: integer('reference_volume_ml_milli').notNull(),
     marginBpOverride: integer('margin_bp_override'),
+    /** Path relative to the documents folder, like `shops.logo_uri`. */
+    imageUri: text('image_uri'),
     notes: text('notes'),
     archivedAt: timestamp('archived_at'),
   },
@@ -196,16 +198,22 @@ export const stockMovements = sqliteTable(
     type: text('type', { enum: ['purchase', 'sale', 'adjustment', 'waste', 'void'] }).notNull(),
     /** Positive adds stock, negative removes it. */
     quantityMilli: integer('quantity_milli').notNull(),
-    /** Purchases only. */
+    /** Purchases, and negative when a purchase is cancelled. */
     totalCostMicros: integer('total_cost_micros'),
     supplier: text('supplier'),
     saleId: text('sale_id').references(() => sales.id),
+    /** The purchase that this `void` movement cancels. */
+    reversesMovementId: text('reverses_movement_id').references(
+      (): AnySQLiteColumn => stockMovements.id,
+    ),
     note: text('note'),
     occurredAt: timestamp('occurred_at').notNull(),
   },
   (table) => [
     index('stock_movements_material_idx').on(table.materialId, table.occurredAt),
     index('stock_movements_sale_idx').on(table.saleId),
+    // A purchase can be cancelled only once.
+    uniqueIndex('stock_movements_reverses_unique').on(table.reversesMovementId),
   ],
 );
 
@@ -215,3 +223,6 @@ export type Material = typeof materials.$inferSelect;
 export type MaterialKind = Material['kind'];
 export type StockMovement = typeof stockMovements.$inferSelect;
 export type BottleSize = typeof bottleSizes.$inferSelect;
+export type Customer = typeof customers.$inferSelect;
+export type Formula = typeof formulas.$inferSelect;
+export type FormulaLine = typeof formulaLines.$inferSelect;

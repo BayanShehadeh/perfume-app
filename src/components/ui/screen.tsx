@@ -2,12 +2,12 @@ import type { ReactNode } from 'react';
 import {
   KeyboardAvoidingView,
   Platform,
-  ScrollView,
   StyleSheet,
   View,
   type StyleProp,
   type ViewStyle,
 } from 'react-native';
+import Animated, { type AnimatedRef } from 'react-native-reanimated';
 import { SafeAreaView, type Edge } from 'react-native-safe-area-context';
 
 import { useTheme } from '@/theme';
@@ -26,6 +26,8 @@ export type ScreenProps = {
    */
   maxContentWidth?: number | null;
   contentStyle?: StyleProp<ViewStyle>;
+  /** Lets a drag-and-drop list scroll the page. */
+  scrollRef?: AnimatedRef<Animated.ScrollView>;
 };
 
 /** For screens inside the tabs: the tab bar already covers the bottom edge. */
@@ -41,6 +43,7 @@ export function Screen({
   edges = ['top', 'bottom', 'left', 'right'],
   maxContentWidth = DEFAULT_MAX_WIDTH,
   contentStyle,
+  scrollRef,
 }: ScreenProps) {
   const theme = useTheme();
 
@@ -59,14 +62,15 @@ export function Screen({
           behavior={Platform.OS === 'android' ? 'padding' : undefined}
           style={styles.fill}
         >
-          <ScrollView
+          <Animated.ScrollView
+            ref={scrollRef}
             contentContainerStyle={styles.scrollContent}
             automaticallyAdjustKeyboardInsets
             keyboardShouldPersistTaps="handled"
             showsVerticalScrollIndicator={false}
           >
             <View style={innerStyle}>{children}</View>
-          </ScrollView>
+          </Animated.ScrollView>
         </KeyboardAvoidingView>
       ) : (
         <View style={[innerStyle, styles.fill]}>{children}</View>

@@ -16,6 +16,8 @@ import { Text } from './text';
 
 export type TextFieldProps = Omit<TextInputProps, 'style'> & {
   label: string;
+  /** For compact rows where the label is already visible; screen readers still get it. */
+  hideLabel?: boolean;
   /** Error message; turns the field red and replaces the helper text. */
   error?: string;
   helperText?: string;
@@ -25,6 +27,7 @@ export type TextFieldProps = Omit<TextInputProps, 'style'> & {
 
 export function TextField({
   label,
+  hideLabel = false,
   error,
   helperText,
   containerStyle,
@@ -45,7 +48,7 @@ export function TextField({
 
   return (
     <View style={[{ gap: theme.spacing.xs }, containerStyle]}>
-      <Text variant="bodyStrong">{label}</Text>
+      {!hideLabel && <Text variant="bodyStrong">{label}</Text>}
 
       <TextInput
         ref={ref}

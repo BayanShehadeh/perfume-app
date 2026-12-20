@@ -20,6 +20,9 @@ export function formatMicros(micros: number) {
   return `${micros < 0 ? '-' : ''}$${whole}.${fraction.padEnd(2, '0')}`;
 }
 
+/** 6814000 → "$6.81": totals are shown to the cent, like prices. */
+export const formatMicrosToCents = (micros: number) => formatCents(Math.round(micros / 10_000));
+
 /** "Dec 20, 2026" */
 export const formatDate = (date: Date) =>
   date.toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' });

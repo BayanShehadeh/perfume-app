@@ -38,9 +38,13 @@ export const fromMl = (mlMilli: Ratio, material: UnitConversion): Ratio =>
 export const roundQuantity = (quantityMilli: Ratio, unit: MeasuredUnit): number =>
   roundTo(quantityMilli, unit === 'drop' ? 1000 : 100);
 
+/** Drops and pieces are counted, so they have no decimals. */
+export const isWholeUnit = (unit: Unit) => unit === 'drop' || unit === 'piece';
+
 /** Reads a typed quantity as milli-units. Drops and pieces must be whole; null when invalid. */
 export function parseQuantity(input: string, unit: Unit): number | null {
   const quantityMilli = parseDecimal(input, MILLI_DIGITS);
-  const mustBeWhole = unit === 'drop' || unit === 'piece';
-  return quantityMilli !== null && mustBeWhole && quantityMilli % 1000 !== 0 ? null : quantityMilli;
+  return quantityMilli !== null && isWholeUnit(unit) && quantityMilli % 1000 !== 0
+    ? null
+    : quantityMilli;
 }
